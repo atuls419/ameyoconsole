@@ -12,7 +12,7 @@
 :root{--pr:#5a5fe0;--bg:#f4f5fb;--tx:#151d48;--mu:#8a90a8;--bd:#eceef6}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.5 Poppins,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
-.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 aside{background:#fff;padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin:0 8px 26px}
 .brand i{width:38px;height:38px;border-radius:11px;background:var(--pr);color:#fff;display:grid;place-items:center;font-style:normal}
@@ -94,6 +94,12 @@ input[type=checkbox]{padding:0;width:auto}
 .pk:has(input:checked){border-color:var(--pr);background:#f3f3ff}
 .pick{max-height:150px;overflow:auto;margin-top:6px}.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.fgrid input,.fgrid select{width:100%}
 .mh{font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 8px}
+#tv-logs table{white-space:normal}#tv-logs td{vertical-align:top}#tv-logs td:nth-child(2){white-space:nowrap}
+#tv-logs td.t{max-width:none;overflow:visible;text-overflow:clip}#tv-logs td:nth-child(8){min-width:340px}
+.chip.cl-Auth{background:#e0e7ff;color:#3730a3}.chip.cl-Navigation{background:#e0f2fe;color:#075985}.chip.cl-Data{background:#dcfce7;color:#15803d}
+.chip.cl-Search{background:#fef3c7;color:#b45309}.chip.cl-Export{background:#fae8ff;color:#a21caf}.chip.cl-Admin{background:#fee2e2;color:#b91c1c}.chip.cl-UI{background:#f1f5f9;color:#475569}.chip.cl-Other{background:#f1f5f9;color:#475569}
+.lgbad td{background:#fff5f5}
+.card,.lcard,.g2>div{min-width:0}.lcard table{white-space:normal}.lcard td,.lcard th{word-break:break-word}
 details summary{cursor:pointer;font-weight:600;margin-bottom:8px}
 pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px;border-radius:10px;font-size:12px}
 @media(max-width:1000px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.g{grid-template-columns:1fr}.s2{grid-column:auto}.tiles{grid-template-columns:repeat(2,1fr)}}
@@ -141,15 +147,20 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
   <div class="nav">
     <a data-tab="dash"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
     <a data-tab="lookup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</a>
-    <a data-tab="sum"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.4c1.9.8 3 2.7 3 5.6"/></svg>User List Count</a>
+    <a data-tab="camps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 001 1h3l7 4V6L7 10H4a1 1 0 00-1 1z"/><path d="M18 9a4 4 0 010 6"/></svg>Campaign Details</a>
+    <a data-tab="procs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Process Details</a>
     <a data-tab="um"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16c.6-1.7 2-2.5 3.5-2.5s2.9.8 3.5 2.5M15 10h3.5M15 14h3.5"/></svg>User Management</a>
+    <a data-tab="allusers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.4c1.9.8 3 2.7 3 5.6"/></svg>All User List</a>
+    <a data-tab="gmgr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M12 12l-7 4.5M12 12l7 4.5"/></svg>Group Manager &amp; Users</a>
+    <a data-tab="own"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6"/><path d="M14.5 16.5l2 2 4-4.5"/></svg>User Own List</a>
     <a data-tab="report"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Full Report</a>
-    <a data-tab="camps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 001 1h3l7 4V6L7 10H4a1 1 0 00-1 1z"/><path d="M18 9a4 4 0 010 6"/></svg>Campaigns</a>
-    <a data-tab="procs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Processes</a>
     <a data-tab="check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-5-8.1"/><path d="M8 11.5l3.5 3.5L21 5.5"/></svg>Data Check</a>
-    <a data-tab="explorer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M13 15h4"/></svg>API Explorer</a>
     <a data-tab="admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Users &amp; Access</a>
     <a data-tab="logs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Activity Logs</a>
+    <a data-tab="sum"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.4c1.9.8 3 2.7 3 5.6"/></svg>User List Count</a>
+    <a data-tab="ls"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>User List Status</a>
+    <a data-tab="hier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2a1 1 0 011-1h10a1 1 0 011 1v2"/></svg>User Hierarchy</a>
+    <a data-tab="explorer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M13 15h4"/></svg>API Explorer</a>
     <a data-tab="db"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Database</a>
   </div>
   <div class="me"><div><b id="meName"></b><small id="meRole"></small></div><button class="btn" onclick="logout()">Log out</button></div>
@@ -171,12 +182,34 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
     </div>
   </header>
   <div class="tabs">
-    <a data-tab="dash">Dashboard</a><a data-tab="lookup">Search</a><a data-tab="sum">User List Count</a><a data-tab="um">User Management</a><a data-tab="report">Full Report</a><a data-tab="camps">Campaigns</a><a data-tab="procs">Processes</a><a data-tab="check">Data Check</a><a data-tab="explorer">API Explorer</a><a data-tab="admin">Users &amp; Access</a><a data-tab="logs">Activity Logs</a><a data-tab="db">Database</a>
+    <a data-tab="dash">Dashboard</a><a data-tab="lookup">Search</a><a data-tab="camps">Campaign Details</a><a data-tab="procs">Process Details</a><a data-tab="um">User Management</a><a data-tab="allusers">All User List</a><a data-tab="gmgr">Group Manager &amp; Users</a><a data-tab="own">User Own List</a><a data-tab="report">Full Report</a><a data-tab="check">Data Check</a><a data-tab="admin">Users &amp; Access</a><a data-tab="logs">Activity Logs</a><a data-tab="sum">User List Count</a><a data-tab="ls">User List Status</a><a data-tab="hier">User Hierarchy</a><a data-tab="explorer">API Explorer</a><a data-tab="db">Database</a>
   </div>
   <div id="err" class="box errb" style="display:none"></div>
 
   <!-- DASHBOARD -->
   <section class="panel" id="p-dash"><div id="dash"></div></section>
+
+  <!-- USER LIST STATUS -->
+  <section class="panel" id="p-ls">
+    <div class="card">
+      <h3>User List Status</h3><div class="sub">Every list (lead) in every campaign: <b>Campaign Name, Lead Name, Lead ID</b>, sorted by Lead ID. Use the search box at the top to find a campaign, lead name or ID.</div>
+      <div class="toolbar"><label class="ck"><input type="checkbox" id="lsCompact" checked> Only Campaign Name, Lead Name, Lead ID</label><label class="ck"><input type="checkbox" id="lsDis" checked> Include disabled lists</label></div>
+      <div class="tw" id="tv-ls"></div><div class="pg" id="pg-ls"></div>
+    </div>
+  </section>
+
+  <!-- USER OWN LIST -->
+  <section class="panel" id="p-own">
+    <div class="card">
+      <h3>User Own List</h3><div class="sub">Laid out like Ameyo's Lead Management: <b>ID, Lead Name, Lead Status, Priority, Weightage, Max Attempts, Queue Mapping, User Mapping</b>. A user's own list is the list named after their login (Ameyo adds <code>.prod</code> to the login, e.g. list <b>asharma27@univoedtech.com</b> is mapped to user <b>asharma27@univoedtech.com.prod</b>). Use the search box at the top to find a user or list.</div>
+      <div class="toolbar"><label style="margin:0">View</label><select id="ownV"><option value="leads">Lead Management view (one row per list)</option><option value="users">One row per user</option></select>
+        <select id="ownC"><option value="">All campaigns</option></select>
+        <label class="ck" id="ownAllL"><input type="checkbox" id="ownAll"> Show all lists, not only users' own lists</label>
+        <select id="ownF" style="display:none"><option value="">All</option><option>Found</option><option>No own list</option><option>Disabled only</option><option>No matching user</option></select>
+        <span class="sub" id="ownInfo" style="margin:0"></span></div>
+      <div class="tw" id="tv-own"></div><div class="pg" id="pg-own"></div>
+    </div>
+  </section>
 
   <!-- USER MANAGEMENT -->
   <section class="panel" id="p-um">
@@ -188,7 +221,46 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
         <div class="toolbar" style="margin-top:8px"><button class="btn p" id="umLoad">Load users</button><input id="umFile" type="file" accept=".csv,.xlsx,.xls"></div>
       </details>
       <div id="umBox" class="box info" style="display:none;white-space:pre-wrap"></div>
+      <div id="umRoles" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px"></div>
       <div class="tw" id="tv-um"></div><div class="pg" id="pg-um"></div>
+    </div>
+  </section>
+
+  <!-- ALL USER LIST -->
+  <section class="panel" id="p-allusers">
+    <div class="card">
+      <h3 id="auTitleH">All User List</h3><div class="sub">Every user created in Ameyo, from the <code>getAllContactCenterUsers</code> API, with role, campaigns assigned and own List ID. Loaded automatically with Load All Data.</div>
+      <div class="toolbar"><button class="btn p" id="auLoad">⟳ Load users</button><label class="ck"><input type="checkbox" id="auAll"> Show all fields</label><button class="btn" id="auJson">View JSON</button></div>
+      <div id="auStat" class="sub"></div>
+      <div id="auBox" class="box info" style="display:none;white-space:pre-wrap"></div>
+      <div id="auRoles" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px"></div>
+      <div class="tw" id="tv-allusers"></div><div class="pg" id="pg-allusers"></div>
+      <pre id="auRaw" style="display:none"></pre>
+    </div>
+  </section>
+
+  <!-- GROUP MANAGER & USERS -->
+  <section class="panel" id="p-gmgr">
+    <div class="card">
+      <h3>Group Manager &amp; Users</h3><div class="sub">Each Group Manager and the users assigned under them (supervisors and executives), worked out from the Ameyo user hierarchy, with the Group ID from the Ameyo groups list.</div>
+      <div class="toolbar"><label style="margin:0">View</label><select id="gmView"><option value="summary">One row per Group Manager</option><option value="users">One row per user</option></select><button class="btn" id="gmLoad">⟳ Reload</button><button class="btn" id="gmJsonH">Hierarchy JSON</button><button class="btn" id="gmJsonG">Groups JSON</button><span class="sub" id="gStat" style="margin:0"></span></div>
+      <div class="tw" id="tv-gmgr"></div><div class="pg" id="pg-gmgr"></div>
+      <pre id="gmRaw" style="display:none"></pre>
+    </div>
+  </section>
+
+  <!-- USER HIERARCHY -->
+  <section class="panel" id="p-hier">
+    <div class="card">
+      <h3>User Hierarchy</h3><div class="sub">All users with their role and reporting line, loaded from Ameyo's <code>contactCenterHierarchy / getAllUsers</code> API. Uses the Session ID from the left card. Loaded automatically with Load All Data.</div>
+      <div class="toolbar"><button class="btn p" id="hLoad">⟳ Load users</button>
+        <label class="ck"><input type="checkbox" id="hUse" checked> Use for User Management, roles and Group Manager</label>
+        <label class="ck"><input type="checkbox" id="hAll"> Show all fields</label><button class="btn" id="hJson">View JSON</button></div>
+      <div id="hStat" class="sub"></div>
+      <div id="hBox" class="box info" style="display:none;white-space:pre-wrap"></div>
+      <div id="hRoles" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px"></div>
+      <div class="tw" id="tv-hier"></div><div class="pg" id="pg-hier"></div>
+      <pre id="hRaw" style="display:none"></pre>
     </div>
   </section>
 
@@ -207,7 +279,7 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
     <div class="card">
       <h3>Database</h3><div class="sub">Everything stored in your central database (Google Sheet). Pick a table to browse, search and download it. Search uses the box at the top.</div>
       <div class="toolbar">
-        <select id="dbs"><option value="users">Users</option><option value="logs">Activity logs (all users)</option><option value="userlist">User List Count (saved)</option><option value="fullreport">Full Report (saved)</option><option value="amusers">Ameyo users (saved)</option><option value="datacheck">Data check (saved)</option><option value="campaigns">Campaigns (saved)</option><option value="processes">Processes (saved)</option></select>
+        <select id="dbs"><option value="users">Users</option><option value="logs">Activity logs (all users)</option><option value="userlist">User List Count (saved)</option><option value="fullreport">Full Report (saved)</option><option value="allusers">All user list (saved)</option><option value="groupmgr">Group manager &amp; users (saved)</option><option value="hierarchy">User hierarchy (saved)</option><option value="ownlist">User own list (saved)</option><option value="liststatus">User list status (saved)</option><option value="amusers">Ameyo users (saved)</option><option value="datacheck">Data check (saved)</option><option value="campaigns">Campaigns (saved)</option><option value="processes">Processes (saved)</option></select>
         <button class="btn" id="dbr">⟳ Refresh</button><button class="btn" id="dbsync">⬆ Save loaded data now</button>
         <a class="btn" id="dbl" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open Google Sheet ↗</a>
         <span class="sub" id="dbm" style="margin:0"></span></div>
@@ -218,15 +290,17 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
   <!-- LOGS -->
   <section class="panel" id="p-logs">
     <div class="card">
-      <h3>Activity Logs</h3><div class="sub">Every sign-in, page visit, search, data load, download and admin change. <b id="lsum"></b></div>
+      <h3>Activity Logs</h3><div class="sub">Everything every person does in the portal: sign-ins, page visits, clicks, filters, searches, data loads, downloads and admin changes. Visible to admins only. <b id="lsum"></b></div>
       <div class="box warn" id="logNote">Logs are stored in <b>this browser</b> (latest 10,000 events) and are only as trustworthy as the browser they live in. Passwords and Session IDs are never written to the log.</div>
+      <div id="lgUsers"></div>
+      <div class="lt">Activity log</div>
       <div class="toolbar">
         <input id="lgq" class="search" placeholder="🔍 Search logs (user, action, details…)">
-        <select id="lgc"><option value="">All categories</option><option>Auth</option><option>Navigation</option><option>Data</option><option>Search</option><option>Export</option><option>Admin</option></select>
+        <select id="lgc"><option value="">All categories</option><option>Auth</option><option>Navigation</option><option>Data</option><option>Search</option><option>UI</option><option>Export</option><option>Admin</option><option>Other</option></select>
         <select id="lgu"><option value="">All users</option></select>
         <div style="display:flex;gap:6px;align-items:center"><label style="margin:0">From</label><input id="lgf" type="date"></div>
         <div style="display:flex;gap:6px;align-items:center"><label style="margin:0">To</label><input id="lgt" type="date"></div>
-        <button class="btn" id="lgx">Reset</button><span style="flex:1"></span>
+        <button class="btn" id="lgx">Reset</button><button class="btn" id="lgRef">⟳ Refresh</button><label class="ck"><input type="checkbox" id="lgAuto"> Auto-refresh (15 s)</label><span style="flex:1"></span>
         <button class="btn" id="lgxls">⬇ Excel</button><button class="btn" id="lgcsv">⬇ CSV</button><button class="btn" id="lgclr">Clear logs</button>
       </div>
       <div class="tw" id="tv-logs"></div><div class="pg" id="pg-logs"></div>
@@ -250,6 +324,7 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
     <div class="card">
       <h3>Search</h3><div class="sub">Type a user (name or login), campaign, process, or list name / ID. Click a result to open its details.</div>
       <input id="lq" class="search" style="width:100%;font-size:16px;padding:14px 18px" placeholder="🔍  e.g. mpaliwal, Organic_OB, 33, list name…">
+      <div id="lscope" class="toolbar" style="margin:12px 0 0"></div>
       <div id="lres" style="margin-top:14px"></div>
     </div>
   </section>
@@ -272,8 +347,8 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
 
   <!-- FULL REPORT -->
   <section class="panel" id="p-report"><div class="card"><h3>Full Report</h3><div class="sub">Users + Group Manager + Campaign + Process + List (ID &amp; Name). Shows only lists actually assigned to a user.</div><div class="toolbar"><label class="ck"><input type="checkbox" id="incBlank"> Also show users with no list and lists with no user</label></div><div class="tw" id="tv-report"></div><div class="pg" id="pg-report"></div></div></section>
-  <section class="panel" id="p-camps"><div class="card"><h3>Campaigns</h3><div class="sub">From the All Campaigns API</div><div class="tw" id="tv-camps"></div><div class="pg" id="pg-camps"></div></div></section>
-  <section class="panel" id="p-procs"><div class="card"><h3>Processes</h3><div class="sub">From the All Processes API</div><div class="tw" id="tv-procs"></div><div class="pg" id="pg-procs"></div></div></section>
+  <section class="panel" id="p-camps"><div class="card"><h3>Campaign Details</h3><div class="sub">Every campaign with its process and users. <b>Lists</b> is every list Ameyo shows for the campaign (enabled + disabled), the same number as Ameyo's Contact Lead List.</div><div class="tw" id="tv-camps"></div><div class="pg" id="pg-camps"></div></div></section>
+  <section class="panel" id="p-procs"><div class="card"><h3>Process Details</h3><div class="sub">Every process with its campaigns, users and lists.</div><div class="tw" id="tv-procs"></div><div class="pg" id="pg-procs"></div></div></section>
 
   <!-- EXPLORER -->
   <section class="panel" id="p-explorer">
@@ -299,7 +374,9 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
 <script>
 const $=id=>document.getElementById(id);
 const BASE='https://univoapp.ameyo.net:7443/ameyorestapi';
-const BK=String(window.AMEYO_BACKEND||'').trim(),TKEY='ameyo_portal_tok';
+let BKLS='';try{BKLS=localStorage.getItem('ameyo_backend_url')||''}catch(e){}
+const CONFIG_LOADED=typeof window.AMEYO_BACKEND!=='undefined',BK_CFG=String(window.AMEYO_BACKEND||'').trim(),BK=BK_CFG||String(BKLS).trim(),TKEY='ameyo_portal_tok';
+const HIDDEN=new Set(Array.isArray(window.AMEYO_HIDE_TABS)?window.AMEYO_HIDE_TABS:['sum','ls','hier','allusers','check','explorer','db']);
 let TOKEN='',USERS=[],USERS_LOADED=false;
 const P={
   leads:c=>`/manageConfig/getAllContactLeadListData?campaignId=${c.cid}&processId=${c.pid}`,
@@ -307,8 +384,13 @@ const P={
   campaigns:()=>'/cc/hybrid/campaigns/getAllCampaigns',
   users:c=>`/cc/campaignUsers/getByCampaign?campaignId=${c.cid}`
 };
-const TITLES={um:'User Management',check:'Data Check',db:'Database',logs:'Activity Logs',admin:'Users & Access',dash:'Dashboard',lookup:'Search',sum:'User List Count',report:'Full Report',camps:'Campaigns',procs:'Processes',explorer:'API Explorer'};
+const TITLES={allusers:'All User List',gmgr:'Group Manager & Users',hier:'User Hierarchy',own:'User Own List',ls:'User List Status',um:'User Management',check:'Data Check',db:'Database',logs:'Activity Logs',admin:'Users & Access',dash:'Dashboard',lookup:'Search',sum:'User List Count',report:'Full Report',camps:'Campaign Details',procs:'Process Details',explorer:'API Explorer'};
 const TAB={};['sum','report','camps','procs','explorer'].forEach((k,i)=>TAB[k]={rows:[],all:[],assigned:[],cols:[],page:0,ps:10,file:['user_list_count','full_report','campaigns','processes','api_explorer'][i]});
+TAB.allusers={rows:[],all:[],assigned:[],cols:['User ID','User Name','User Role'],page:0,ps:25,file:'all_user_list'};
+TAB.gmgr={rows:[],all:[],assigned:[],cols:['Group Manager','Group Manager ID','Group ID','Users Assigned','Supervisors','Executives','Other Roles','Assigned Users'],page:0,ps:25,file:'group_manager_users'};
+TAB.hier={rows:[],all:[],assigned:[],cols:['User ID','User Name','User Role'],page:0,ps:25,file:'user_hierarchy'};
+TAB.own={rows:[],all:[],assigned:[],cols:['User ID','User Name','User Role','Own List Name','Own List ID','Campaigns','Campaign Count','Status'],page:0,ps:25,file:'user_own_list'};
+TAB.ls={rows:[],all:[],assigned:[],cols:['Campaign Name','Lead Name','Lead ID'],page:0,ps:25,file:'user_list_status'};
 TAB.um={rows:[],all:[],assigned:[],cols:['User ID','User Name','User Role','Campaigns Assigned','Lists Assigned'],page:0,ps:10,file:'user_management'};
 TAB.check={rows:[],all:[],assigned:[],cols:['Campaign ID','Campaign Name','Process ID','Process Name','Users Assigned','Lists Loaded','Lists Not Allocated','Disabled Lists Skipped','Status'],page:0,ps:25,file:'data_check'};
 TAB.db={rows:[],all:[],assigned:[],cols:[],page:0,ps:25,file:'database'};
@@ -357,7 +439,7 @@ async function fullReport(){
   procs.forEach(p=>procName[p.id]=p.name);
   let camps=campRows.map(x=>{const pid=pick(x,[/(^|\.)processId$/i]);return{id:pick(x,[/(^|\.)campaignId$/i,/(^|\.)id$/i]),name:pick(x,[/(^|\.)campaignName$/i,/(^|\.)name$/i]),pid,pname:procName[pid]||''}}).filter(x=>x.id!==''); const apiCamps=camps.length;camps=camps.filter(inScope);
   if(!camps.length)throw new Error('No campaigns found in the campaigns API response.');
-  const users={},lists=[],members={},campStats=[];let asgTot=0,asgKept=0,statOff=0,unres=0;
+  const users={},lists=[],dlists=[],members={},campStats=[];let asgTot=0,asgKept=0,statOff=0,unres=0;
   for(let i=0;i<camps.length;i++){
     const cp=camps[i];$('prog').textContent=`Campaign ${i+1}/${camps.length}: ${cp.name||cp.id}`;
     const pids=cp.pid?[cp.pid]:procs.map(p=>p.id);if(!pids.length)pids.push('');
@@ -386,39 +468,44 @@ async function fullReport(){
     if(!okAny)notes.push(`Campaign ${cp.id}: lists failed - ${lastErr}`);
     const seenL=new Set();let nList=0;
     cl.forEach(({r,pid})=>{
-      const en=Object.keys(r).find(k=>/(^|\.)isEnable$/i.test(k));if(en&&(r[en]===false||r[en]==='false')){statOff++;return}
+      const en=Object.keys(r).find(k=>/(^|\.)isEnable$/i.test(k));const isOff=!!(en&&(r[en]===false||r[en]==='false'));
       let ids=[];try{ids=JSON.parse(pick(r,[/userMapping\.campaignUserIds$/i])||'[]')}catch(e){}
       const ow=low(pick(r,[/(^|\.)owner$/i]));
-      const L={cid:cp.id,cname:cp.name||String(cp.id),pid,pname:procName[pid]||cp.pname||'',leadId:pick(r,[/(^|\.)leadId$/i,/(^|\.)listId$/i]),clid:pick(r,[/(^|\.)campaignLeadId$/i]),name:pick(r,[/(^|\.)leadName$/i,/(^|\.)listName$/i]),users:[]};
+      const L={cid:cp.id,cname:cp.name||String(cp.id),pid,pname:procName[pid]||cp.pname||'',leadId:pick(r,[/(^|\.)leadId$/i,/(^|\.)listId$/i]),clid:pick(r,[/(^|\.)campaignLeadId$/i]),name:pick(r,[/(^|\.)leadName$/i,/(^|\.)listName$/i]),tz:pick(r,[/(^|\.)timeZone$/i]),prio:pick(r,[/(^|\.)priorit(y|ies)$/i]),weight:pick(r,[/(^|\.)weight(age)?$/i]),maxAtt:pick(r,[/(^|\.)maxAttempts?$/i]),queue:pick(r,[/queueMapping\.agentQueueId$/i]),off:isOff,users:[]};
       const sk=(L.clid!==''?L.clid:L.leadId)+'|'+pid;if(seenL.has(sk))return;seenL.add(sk);
       const hit=new Set();
       [...(Array.isArray(ids)?ids:[]),...(ow?[ow]:[])].forEach(x=>{if(low(x)==='')return;const m=kmap[low(x)];if(m)hit.add(m);else unres++});
+      if(isOff)statOff++;
       hit.forEach(m=>{L.users.push(m);const u=users[m.key],lk=L.leadId!==''?'L'+L.leadId:L.cid+'-'+L.clid;if(u&&!u.lists[lk])u.lists[lk]=L});
       lists.push(L);nList++});
     campStats.push({id:cp.id,name:cp.name||String(cp.id),pid:cp.pid,pname:cp.pname,lists:nList,users:mem.length,usersOk,leadsOk:okAny,off:statOff-off0});
   }
   const sp=ME?ME.p.processes:[];
-  return{db:{procs:procs.filter(p=>!sp.length||sp.includes(String(p.id))),camps,users,lists,members,apiCamps,cinfo:campStats},campRows,procRows,campStats,notes,size,asgTot,asgKept,statOff,unres}}
+  return{db:{procs:procs.filter(p=>!sp.length||sp.includes(String(p.id))),camps,users,lists,members,apiCamps,cinfo:campStats,dlists},campRows,procRows,campStats,notes,size,asgTot,asgKept,statOff,unres}}
 
 const SUMCOLS=['User ID','User Name','User Role','Group Manager','Total Campaigns Assigned','Total Lists Assigned','Campaign Names','List IDs','List Names'];
-const REPCOLS=['User ID','Campaign User ID','User Name','User Role','Group Manager','Campaign ID','Campaign Name','Process ID','Process Name','List ID','Campaign Lead ID','List Name'];
+const REPCOLS=['User ID','Campaign User ID','User Name','User Role','Group Manager','Campaign ID','Campaign Name','Process ID','Process Name','List ID','Campaign Lead ID','List Name','List Status'];
 function buildViews(){
   const cap=t=>t.length>32000?t.slice(0,32000)+'…':t,A=[],S=[],extra=[];
   const base=(u,c)=>({'User ID':u.id,'Campaign User ID':c.cuid,'User Name':u.name,'User Role':roleOf(u),'Group Manager':u.mgr,'Campaign ID':c.id,'Campaign Name':c.name,'Process ID':c.pid,'Process Name':c.pname});
   Object.values(DB.users).forEach(u=>{
     const ls=Object.values(u.lists),cs=Object.values(u.camps);
     ls.forEach(L=>{const c=u.camps[L.cid]||{id:L.cid,name:L.cname,pid:L.pid,pname:L.pname,cuid:''};
-      A.push({...base(u,c),'Process ID':L.pid,'Process Name':L.pname,'List ID':L.leadId,'Campaign Lead ID':L.clid,'List Name':L.name})});
+      A.push({...base(u,c),'Process ID':L.pid,'Process Name':L.pname,'List ID':L.leadId,'Campaign Lead ID':L.clid,'List Name':L.name,'List Status':L.off?'Disabled':'Enabled'})});
     if(!ls.length)cs.forEach(c=>extra.push({...base(u,c),'List ID':'','Campaign Lead ID':'','List Name':''}));
     S.push({'User ID':u.id,'User Name':u.name,'User Role':roleOf(u),'Group Manager':u.mgr,'Total Campaigns Assigned':cs.length,'Total Lists Assigned':ls.length,
       'Campaign Names':cap(cs.map(c=>c.name).join(' | ')),'List IDs':cap(ls.map(x=>x.leadId).join(', ')),'List Names':cap(ls.map(x=>x.name).join(' | '))})});
   DB.lists.filter(L=>!L.users.length).forEach(L=>extra.push({'User ID':'','Campaign User ID':'','User Name':'(no user mapped to this list)','Group Manager':'',
     'Campaign ID':L.cid,'Campaign Name':L.cname,'Process ID':L.pid,'Process Name':L.pname,'List ID':L.leadId,'Campaign Lead ID':L.clid,'List Name':L.name}));
   S.sort((a,b)=>b['Total Lists Assigned']-a['Total Lists Assigned']||String(a['User Name']).localeCompare(String(b['User Name'])));
-  TAB.sum.all=S;TAB.sum.cols=SUMCOLS;TAB.report.assigned=A;TAB.report.all=[...A,...extra];TAB.report.cols=REPCOLS;applyFilters();buildUm();buildCheck()}
+  TAB.sum.all=S;TAB.sum.cols=SUMCOLS;TAB.report.assigned=A;TAB.report.all=[...A,...extra];TAB.report.cols=REPCOLS;applyFilters();buildUm();buildCheck();buildLs();buildOwn();buildCamps();buildAllUsers();buildGm()}
 function applyFilters(){
   TAB.sum.rows=$('incZero').checked?TAB.sum.all:TAB.sum.all.filter(u=>u['Total Lists Assigned']>0);
   TAB.report.rows=$('incBlank').checked?TAB.report.all:TAB.report.assigned;
+  TAB.hier.rows=TAB.hier.all;TAB.allusers.rows=TAB.allusers.all;
+  {const gv=$('gmView').value;TAB.gmgr.rows=gv==='users'?GMDET:GMSUM;TAB.gmgr.cols=gv==='users'?['Group Manager','Group Manager ID','Group ID','User ID','User Name','User Role','Supervisor']:['Group Manager','Group Manager ID','Group ID','Users Assigned','Supervisors','Executives','Other Roles','Assigned Users']}
+  applyOwn();
+  TAB.ls.rows=$('lsDis').checked?TAB.ls.all:TAB.ls.all.filter(r=>r.Status!=='Disabled');TAB.ls.cols=$('lsCompact').checked?LSC:LSF;
   TAB.check.rows=$('incProb').checked?TAB.check.all.filter(r=>r.Status!=='OK'):TAB.check.all}
 ['incZero','incBlank'].forEach(id=>$(id).onchange=()=>{applyFilters();const k=id==='incZero'?'sum':'report';TAB[k].page=0;drawTab(k);renderDash();renderGM()});
 
@@ -428,18 +515,16 @@ $('load').onclick=async()=>{
   Object.keys(STAT).forEach(k=>delete STAT[k]);const t0=performance.now();
   try{
     const r=await fullReport();DB=r.db;
-    const okC=new Set(DB.camps.map(c=>String(c.id))),okP=new Set(DB.procs.map(p=>String(p.id)));
-    TAB.camps.rows=r.campRows.filter(x=>okC.has(String(pick(x,[/(^|\.)campaignId$/i,/(^|\.)id$/i]))));TAB.camps.cols=[];
-    TAB.procs.rows=r.procRows.filter(x=>okP.has(String(pick(x,[/(^|\.)processId$/i,/(^|\.)id$/i]))));TAB.procs.cols=[];
-    buildViews();Object.values(TAB).forEach(t=>t.page=0);
+        buildViews();Object.values(TAB).forEach(t=>t.page=0);
     const notes=r.notes.slice(),alloc=DB.lists.filter(l=>l.users.length).length;
     if(r.asgTot)notes.push(`ℹ Campaign Users API returned ${r.asgTot} user rows; ${r.asgKept} are marked assigned to their campaign and only those are counted.`);
-    if(r.statOff)notes.push(`ℹ ${r.statOff} disabled lists (isEnable = false) were skipped.`);
+    if(r.statOff)notes.push(`ℹ ${r.statOff} of the lists are disabled in Ameyo. They are included in all counts and marked Disabled, so totals match Ameyo's Contact Lead List.`);
     if(r.unres)notes.push(`ℹ ${r.unres} user ids found on lists did not match an assigned user of that campaign and were ignored.`);
     D={camps:DB.camps.length,procs:DB.procs.length,users:Object.keys(DB.users).length,lists:DB.lists.length,direct:alloc,open:DB.lists.length-alloc,cs:r.campStats,notes,t:new Date(),sec:((performance.now()-t0)/1000).toFixed(1),kb:(r.size/1024).toFixed(0)};
     if($('gurl').value.trim()&&!hasPh())await loadAgentList();
     $('prog').textContent=`✅ Loaded in ${D.sec}s`;
     logEvt('Data','Loaded all data',`${D.camps} campaigns, ${D.procs} processes, ${D.users} users, ${D.lists} lists in ${D.sec}s${scoped()?' (limited scope)':''}`);
+    await loadAllUsers(true);await loadHier(true);await loadGroups(true);
     if(BK&&isAdmin()&&!scoped())pushSnapshots();
   }catch(e){$('err').style.display='block';$('err').textContent=netErr(e);$('prog').textContent='';logEvt('Data','Load failed',String(e.message).split('\n')[0].slice(0,200))}
   b.disabled=false;b.textContent='⟳ Load All Data';renderDash();drawAll();if(active==='lookup')lookup();
@@ -450,12 +535,19 @@ const tbl=(h,rows,empty='None')=>`<div class="tw" style="max-height:300px"><tabl
 const gmOf=u=>gmFor({'User ID':u.id,'User Name':u.name})??(u.mgr||'');
 const lrow=(a,b,c,q)=>`<div class="lrow" data-q="${esc(q)}"><div><b>${esc(a)}</b><small>${esc(b)}</small></div><span class="badge">${esc(c)}</span></div>`;
 const noList=n=>`<div class="sub" style="margin-top:6px">List details are hidden for your access level (${n} list${n!==1?'s':''}).</div>`;
+function hierLine(u){
+  const r=HIERIDX[low(u.id)],b=t=>`<b style="color:var(--tx)">${esc(t||'-')}</b>`;
+  const gm=(r&&r['Group Manager'])||gmOf(u)||'',m=gm.match(/^(.*) \((.*)\)$/),gi=gm?(GROUPIDX[low(m?m[2]:gm)]||GROUPIDX[low(m?m[1]:gm)]):null;
+  const why=r?'':(HIER?'not found in the Ameyo hierarchy':'hierarchy not loaded yet: open Group Manager & Users and click Reload');
+  return`<div class="sub">Group Manager: ${b(gm)} · Supervisor: ${b(r&&r['Supervisor'])} · Reports to: ${b(r&&r['Reports To'])}${gi&&gi.id?` · Group ID: ${b(gi.id)}`:''}${(!gm&&why)?` <span style="color:#b45309">(${esc(why)})</span>`:''}</div>`}
 function userDetail(u){
   const cs=Object.values(u.camps),ls=Object.values(u.lists);
   return`<div class="lcard"><div class="lh"><div><b style="font-size:16px">${esc(u.name)}</b>${can('login')?` <span class="sub">${esc(u.id)}</span>`:''}</div><span class="badge">${ls.length} lists · ${cs.length} campaigns</span></div>
-   <div class="sub">Role: <b style="color:var(--tx)">${esc(roleOf(u)||'-')}</b>${can('gm')?` · Group Manager: <b style="color:var(--tx)">${esc(gmOf(u)||'-')}</b>`:''}</div>
+   <div class="sub">Role: <b style="color:var(--tx)">${esc(roleOf(u)||'-')}</b></div>
+   ${can('gm')?hierLine(u):''}
+   ${can('lists')?`<div class="sub">Own list: <b style="color:var(--tx)">${esc((()=>{const o=OWNIDX[low(u.id)];return o&&o.id?o.name+' (List ID '+o.id+')':'none found'})())}</b></div>`:''}
    <div class="g2"><div><b>Assigned campaigns (${cs.length})</b>${tbl(['ID','Campaign','Process'],cs.map(c=>[c.id,c.name,c.pname||c.pid]),'Not assigned to any campaign')}</div>
-   <div><b>Assigned lists (${ls.length})</b>${can('lists')?tbl(['List ID','Campaign Lead ID','List Name','Campaign','Process'],ls.map(L=>[L.leadId,L.clid,L.name,L.cname,L.pname||L.pid]),'No list is mapped to this user'):noList(ls.length)}</div></div></div>`}
+   <div><b>Assigned lists (${ls.length})</b>${can('lists')?tbl(['List ID','Campaign Lead ID','List Name','Campaign','Process','Status'],ls.map(L=>[L.leadId,L.clid,L.name,L.cname,L.pname||L.pid,L.off?'Disabled':'Enabled']),'No list is mapped to this user'):noList(ls.length)}</div></div></div>`}
 function campDetail(c){
   const mem=DB.members[c.id]||[],ls=DB.lists.filter(L=>L.cid===c.id),un=ls.filter(L=>!L.users.length).length;
   const uh=['User','Role',...(can('login')?['Login']:[]),...(can('gm')?['Group Manager']:[]),'Lists'];
@@ -463,22 +555,41 @@ function campDetail(c){
   return`<div class="lcard"><div class="lh"><div><b style="font-size:16px">${esc(c.name)}</b> <span class="sub">ID ${esc(c.id)} · Process: ${esc(c.pname||c.pid||'-')}</span></div><span class="badge">${mem.length} users · ${ls.length} lists</span></div>
    <div class="sub">${un} list${un!==1?'s':''} not allocated to anyone</div>
    <div class="g2"><div><b>Assigned users (${mem.length})</b>${tbl(uh,ur,'No assigned users')}</div>
-   <div><b>Lists (${ls.length})</b>${can('lists')?tbl(['List ID','Campaign Lead ID','List Name','Allocated users'],ls.map(L=>[L.leadId,L.clid,L.name,L.users.length?L.users.map(m=>m.name).join(', '):'— nobody —']),'No lists loaded'):noList(ls.length)}</div></div></div>`}
+   <div><b>Lists (${ls.length})</b>${can('lists')?tbl(['List ID','Campaign Lead ID','List Name','Status','Allocated users'],ls.map(L=>[L.leadId,L.clid,L.name,L.off?'Disabled':'Enabled',L.users.length?L.users.map(m=>m.name).join(', '):'— nobody —']),'No lists loaded'):noList(ls.length)}</div></div></div>`}
+let LSCOPE='all';
+const SCOPES=[['all','All'],['users','Users'],['campaigns','Campaigns'],['processes','Processes'],['lists','Lists'],['own','Own lists'],['gmgr','Group Managers']];
+$('lscope').onclick=e=>{const b=e.target.closest('[data-scope]');if(!b)return;LSCOPE=b.dataset.scope;lookup()};
 function lookup(){
-  const el=$('lres'),raw=$('lq').value.trim(),q=raw.toLowerCase();
-  if(!DB){el.innerHTML='<div class="empty">Paste your Session ID and click <b>Load All Data</b> first.</div>';return}
-  if(!q){el.innerHTML='<div class="empty">Start typing a user, campaign, process or list name / ID.</div>';return}
-  const L1=can('login'),has=(...v)=>v.some(x=>low(x).includes(q)),eq=(...v)=>v.some(x=>low(x)===q);
-  let U=Object.values(DB.users).filter(u=>L1?has(u.id,u.name):has(u.name)),C=DB.camps.filter(c=>has(c.id,c.name)),PR=DB.procs.filter(p=>has(p.id,p.name)),LS=can('lists')?DB.lists.filter(L=>has(L.leadId,L.clid,L.name)):[];
-  const eU=U.filter(u=>L1?eq(u.id,u.name):eq(u.name)),eC=C.filter(c=>eq(c.id,c.name)),eP=PR.filter(p=>eq(p.id,p.name));
-  if(eU.length||eC.length||eP.length){U=eU;C=eC;PR=eP;LS=LS.filter(L=>eq(L.leadId,L.clid,L.name))}
+  const el=$('lres'),sc=$('lscope'),raw=$('lq').value.trim(),q=raw.toLowerCase(),L1=can('login'),LP=can('lists');
+  const avail=SCOPES.filter(([k])=>((k!=='lists'&&k!=='own')||LP)&&(k!=='gmgr'||(!!HIER&&can('gm'))));if(!avail.some(([k])=>k===LSCOPE))LSCOPE='all';
+  if(!DB){sc.innerHTML='';el.innerHTML='<div class="empty">Paste your Session ID and click <b>Load All Data</b> first.</div>';return}
+  const has=(...v)=>v.some(x=>low(x).includes(q)),eq=(...v)=>v.some(x=>low(x)===q);
+  let U=[],C=[],PR=[],LS=[],OW=[],GR=[],GS=[],UA=[];
+  if(q){
+    U=Object.values(DB.users).filter(u=>L1?has(u.id,u.name,roleOf(u)):has(u.name,roleOf(u)));
+    UA=AMUSERS?AMUSERS.filter(a=>!DB.users[low(a.id)]&&(L1?has(a.id,a.name,a.role):has(a.name,a.role))):[];
+    C=DB.camps.filter(c=>has(c.id,c.name));PR=DB.procs.filter(p=>has(p.id,p.name));
+    LS=LP?DB.lists.filter(L=>has(L.leadId,L.clid,L.name)):[];
+    if(HIER&&can('gm')){GS=GMSUM.filter(r=>has(r['Group Manager'],L1?r['Group Manager ID']:'',r['Group ID']));GR=GMDET.filter(r=>has(r['Group Manager'],L1?r['Group Manager ID']:'',L1?r['User ID']:'',r['User Name'],r['User Role']))}
+    OW=LP?TAB.own.all.filter(r=>has(L1?r['User ID']:'',r['User Name'],r['Own List Name'],r['Own List ID'])):[]}
+  const cnt={users:U.length+UA.length,campaigns:C.length,processes:PR.length,lists:LS.length,own:OW.length,gmgr:GR.length};
+  sc.innerHTML=avail.map(([k,t])=>`<button class="btn ${LSCOPE===k?'p':''}" data-scope="${k}">${t}${q&&k!=='all'?` <b>${cnt[k]}</b>`:''}</button>`).join('');
+  if(!q){el.innerHTML='<div class="empty">Start typing a user, campaign, process, list name / ID or role. Use the buttons above to search only one kind of item.</div>';return}
+  if(LSCOPE==='all'){
+    const eU=U.filter(u=>L1?eq(u.id,u.name):eq(u.name)),eC=C.filter(c=>eq(c.id,c.name)),eP=PR.filter(p=>eq(p.id,p.name));
+    if(eU.length||eC.length||eP.length){U=eU;C=eC;PR=eP;LS=LS.filter(L=>eq(L.leadId,L.clid,L.name))}}
+  const show=k=>LSCOPE==='all'?(k!=='own'&&k!=='gmgr'):LSCOPE===k;
   let h='';
-  if(U.length){h+=`<div class="lt">Users (${U.length})</div>`+(U.length===1?userDetail(U[0]):U.slice(0,30).map(u=>lrow(u.name,L1?u.id:'',`${Object.keys(u.lists).length} lists · ${Object.keys(u.camps).length} campaigns`,L1?u.id:u.name)).join('')+(U.length>30?`<div class="sub">Showing first 30 of ${U.length}. Type more to narrow down.</div>`:''))}
-  if(C.length){h+=`<div class="lt">Campaigns (${C.length})</div>`+(C.length===1?campDetail(C[0]):C.slice(0,30).map(c=>lrow(c.name,`ID ${c.id} · ${c.pname||c.pid||'no process'}`,`${(DB.members[c.id]||[]).length} users · ${DB.lists.filter(L=>L.cid===c.id).length} lists`,c.name)).join(''))}
-  if(PR.length){h+=`<div class="lt">Processes (${PR.length})</div>`+PR.map(p=>{const cc=DB.camps.filter(c=>c.pid===p.id);return`<div class="lcard"><div class="lh"><b>${esc(p.name)} <span class="sub">ID ${esc(p.id)}</span></b><span class="badge">${cc.length} campaigns</span></div><div class="sub">${esc(cc.slice(0,15).map(c=>c.name).join(' · ')||'-')}${cc.length>15?' …':''}</div></div>`}).join('')}
-  if(LS.length){h+=`<div class="lt">Lists (${LS.length})</div>`+tbl(['List ID','Campaign Lead ID','List Name','Campaign','Process','Allocated users'],LS.slice(0,100).map(L=>[L.leadId,L.clid,L.name,L.cname,L.pname||L.pid,L.users.length?L.users.map(m=>m.name).slice(0,6).join(', ')+(L.users.length>6?` +${L.users.length-6} more`:''):'— nobody —']))+(LS.length>100?'<div class="sub">Showing first 100. Type more to narrow down.</div>':'')}
-  el.innerHTML=h||`<div class="empty">No user, campaign, process or list matches “${esc(raw)}”.</div>`;
-  logSearch(raw,U.length,C.length,PR.length,LS.length);
+  if(show('users')&&(U.length||UA.length)){h+=`<div class="lt">Users (${U.length+UA.length})</div>`+((U.length===1&&!UA.length)?userDetail(U[0]):[...U.slice(0,30).map(u=>lrow(u.name,L1?u.id:'',`${roleOf(u)||'no role'} · ${Object.keys(u.lists).length} lists · ${Object.keys(u.camps).length} campaigns`,L1?u.id:u.name)),...UA.slice(0,30).map(a=>lrow(a.name,L1?a.id:'',`${a.role||'no role'} · not in any campaign`,L1?a.id:a.name))].join('')+((U.length>30||UA.length>30)?`<div class="sub">Showing the first 30 of each. Type more to narrow down.</div>`:''))}
+  if(show('campaigns')&&C.length){h+=`<div class="lt">Campaigns (${C.length})</div>`+(C.length===1?campDetail(C[0]):C.slice(0,30).map(c=>lrow(c.name,`ID ${c.id} · ${c.pname||c.pid||'no process'}`,`${(DB.members[c.id]||[]).length} users · ${DB.lists.filter(L=>L.cid===c.id).length} lists`,c.name)).join(''))}
+  if(show('processes')&&PR.length){h+=`<div class="lt">Processes (${PR.length})</div>`+PR.map(p=>{const cc=DB.camps.filter(c=>c.pid===p.id);return`<div class="lcard"><div class="lh"><b>${esc(p.name)} <span class="sub">ID ${esc(p.id)}</span></b><span class="badge">${cc.length} campaigns</span></div><div class="sub">${esc(cc.slice(0,15).map(c=>c.name).join(' · ')||'-')}${cc.length>15?' …':''}</div></div>`}).join('')}
+  if(show('lists')&&LS.length){h+=`<div class="lt">Lists (${LS.length})</div>`+tbl(['List ID','Campaign Lead ID','List Name','Campaign','Process','Status','Allocated users'],LS.slice(0,100).map(L=>[L.leadId,L.clid,L.name,L.cname,L.pname||L.pid,L.off?'Disabled':'Enabled',L.users.length?L.users.map(m=>m.name).slice(0,6).join(', ')+(L.users.length>6?` +${L.users.length-6} more`:''):'— nobody —']))+(LS.length>100?'<div class="sub">Showing first 100. Type more to narrow down.</div>':'')}
+  if(show('own')&&OW.length){h+=`<div class="lt">Own lists (${OW.length})</div>`+tbl([L1?'User ID':'User','User Name','Role','Own List Name','Own List ID','Campaigns','Status'].filter((x,i)=>L1||i!==0),OW.slice(0,100).map(r=>[...(L1?[r['User ID']]:[]),r['User Name'],r['User Role'],r['Own List Name'],r['Own List ID'],r['Campaigns'],r['Status']]))+(OW.length>100?'<div class="sub">Showing first 100. Type more to narrow down.</div>':'')}
+  if(show('gmgr')&&(GS.length||GR.length)){const c1=['Group Manager','Group Manager ID','Group ID','Users Assigned','Supervisors','Executives'].filter(c=>!hid(c)),c2=['Group Manager','User ID','User Name','User Role','Supervisor'].filter(c=>!hid(c));
+    if(GS.length)h+=`<div class="lt">Group Managers (${GS.length})</div>`+tbl(c1,GS.slice(0,50).map(r=>c1.map(c=>r[c])));
+    if(GR.length)h+=`<div class="lt">Users under Group Managers (${GR.length})</div>`+tbl(c2,GR.slice(0,100).map(r=>c2.map(c=>r[c])))+(GR.length>100?'<div class="sub">Showing first 100. Type more to narrow down.</div>':'')}
+  el.innerHTML=h||`<div class="empty">No ${LSCOPE==='all'?'user, campaign, process or list':({users:'user',campaigns:'campaign',processes:'process',lists:'list',own:'own list',gmgr:'group manager'})[LSCOPE]} matches “${esc(raw)}”.${LSCOPE!=='all'?' Try the <b>All</b> button.':''}</div>`;
+  logSearch(raw+(LSCOPE!=='all'?' ['+LSCOPE+']':''),U.length+UA.length,C.length,PR.length,LS.length);
   if(U.length===1&&can('gm')&&$('gurl').value.trim()&&hasPh()&&GM[String(U[0].id)]===undefined)fetchGM(U[0].id).then(()=>{if(active==='lookup')lookup()});
 }
 let lT=null;$('lq').oninput=()=>{clearTimeout(lT);lT=setTimeout(lookup,200)};
@@ -500,6 +611,7 @@ function renderDash(){
   const topUsersC=[...D.cs].sort((a,b)=>b.users-a.users).slice(0,8).map(c=>({l:c.name,v:c.users}));
   const tu=TAB.sum.rows.slice(0,8),mx=Math.max(1,...tu.map(u=>u['Total Lists Assigned']));
   const tot=D.direct+D.open,pd=tot?Math.round(D.direct/tot*100):0;
+  const rc=roleCounts(),rolesHtml=rc.length?hbar(rc.map(([l,v])=>({l,v}))):'<div class="sub">No role data yet.</div>';
   el.innerHTML=`
   ${D.notes.length?`<div class="box warn">⚠ ${esc(D.notes.slice(0,6).join('\n'))}${D.notes.length>6?`\n…and ${D.notes.length-6} more`:''}</div>`:''}
   <div class="g">
@@ -524,7 +636,8 @@ function renderDash(){
       <table><thead><tr><th>#</th><th>User</th><th style="width:40%">Share</th><th>Lists</th></tr></thead><tbody>
       ${tu.map((u,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${esc(u['User Name'])}</td><td><div class="trk"><i style="width:${u['Total Lists Assigned']/mx*100}%"></i></div></td><td><span class="badge">${u['Total Lists Assigned']}</span></td></tr>`).join('')}</tbody></table></div>
     <div class="card"><h3>Users per Campaign</h3><div class="sub">Top 8 campaigns</div>${hbar(topUsersC)}</div>
-  </div>`;
+  </div>
+  <div class="g"><div class="card"><h3>Users by Role</h3><div class="sub">${AMUSERS?AMUSERS.length.toLocaleString()+' users from the Ameyo user list':'Only users found in campaigns. Connect the Ameyo User Management list for all users.'}</div>${rolesHtml}</div></div>`;
   el.querySelectorAll('[data-go]').forEach(t=>t.onclick=()=>showTab(t.dataset.go));
 }
 
@@ -536,13 +649,13 @@ function rowsFor(k){if(k==='logs')return logFiltered();const T=TAB[k],q0=$('gq')
   return q?r.filter(x=>Object.entries(x).some(([h,v])=>!hid(h)&&String(v).toLowerCase().includes(q))):r}
 function drawTab(k){
   const T=TAB[k],box=$('tv-'+k),pg=$('pg-'+k);
-  if(!T.rows.length){box.innerHTML=`<div class="empty">${k==='um'||k==='check'?'No data yet. Click <b>Load All Data</b> on the left.':k==='db'?'No data in this table yet.':k==='logs'?'No log entries yet.':k==='explorer'?'Choose an API and click Run.':(D&&(k==='sum'||k==='report'))?'No assigned lists found. Tick the checkbox above to include users/lists with no assignment.':'No data yet. Click <b>Load All Data</b> on the left.'}</div>`;pg.innerHTML='';return}
+  if(!T.rows.length){box.innerHTML=`<div class="empty">${k==='um'||k==='check'||k==='ls'||k==='own'||k==='camps'||k==='procs'||k==='hier'||k==='allusers'||k==='gmgr'?'No data yet. Click <b>Load All Data</b> on the left.':k==='db'?'No data in this table yet.':k==='logs'?'No log entries yet.':k==='explorer'?'Choose an API and click Run.':(D&&(k==='sum'||k==='report'))?'No assigned lists found. Tick the checkbox above to include users/lists with no assignment.':'No data yet. Click <b>Load All Data</b> on the left.'}</div>`;pg.innerHTML='';return}
   const PS=T.ps,r=rowsFor(k),c=(T.cols.length?T.cols:colsOf(T.rows)).filter(h=>!hid(h)),tot=Math.max(1,Math.ceil(r.length/PS));
   T.page=Math.min(T.page,tot-1);const sl=r.slice(T.page*PS,T.page*PS+PS);
   box.innerHTML='<table><thead><tr><th>#</th>'+c.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+
-    sl.map((x,i)=>`<tr${k==='sum'?` data-u="${esc(x['User ID']||x['User Name'])}" onclick="openLookup(this.dataset.u)" style="cursor:pointer"`:''}><td>${T.page*PS+i+1}</td>`+c.map(h=>{const v=String(x[h]??'');return`<td class="t" title="${esc(v.length>40?v:'')}">${esc(v)}</td>`}).join('')+'</tr>').join('')+'</tbody></table>';
+    sl.map((x,i)=>`<tr${k==='sum'?` data-u="${esc(x['User ID']||x['User Name'])}" onclick="openLookup(this.dataset.u)" style="cursor:pointer"`:''}${k==='logs'&&/failed|blocked/i.test(x.Action||'')?' class="lgbad"':''}><td>${T.page*PS+i+1}</td>`+c.map(h=>{const v=String(x[h]??'');return`<td class="t" title="${esc(v.length>40?v:'')}">${k==='logs'&&h==='Category'?`<span class="chip cl-${esc(v)}">${esc(v)}</span>`:esc(v)}</td>`}).join('')+'</tr>').join('')+'</tbody></table>';
   const from=r.length?T.page*PS+1:0,to=Math.min(r.length,T.page*PS+PS);
-  pg.innerHTML=`<span>Rows per page</span><select onchange="setPS('${k}',this.value)">${[10,25,50,100,200,500].map(n=>`<option ${n===PS?'selected':''}>${n}</option>`).join('')}</select><div class="rng"><button ${T.page===0?'disabled':''} onclick="pgGo('${k}',-1)">‹</button><span>${from}-${to} of ${r.length.toLocaleString()}</span><button ${T.page>=tot-1?'disabled':''} onclick="pgGo('${k}',1)">›</button></div>`;
+  pg.innerHTML=`<span>Rows per page</span><select title="Rows per page" onchange="setPS('${k}',this.value)">${[10,25,50,100,200,500].map(n=>`<option ${n===PS?'selected':''}>${n}</option>`).join('')}</select><div class="rng"><button ${T.page===0?'disabled':''} title="Previous page" onclick="pgGo('${k}',-1)">‹</button><span>${from}-${to} of ${r.length.toLocaleString()}</span><button ${T.page>=tot-1?'disabled':''} title="Next page" onclick="pgGo('${k}',1)">›</button></div>`;
 }
 function setPS(k,v){TAB[k].ps=+v;TAB[k].page=0;drawTab(k)}
 function pgGo(k,d){TAB[k].page+=d;drawTab(k)}
@@ -553,7 +666,7 @@ function syncExport(){const ok=TAB[active]&&TAB[active].rows.length;$('xls').dis
 function showTab(k){
   if(!canTab(k))return;
   if(k!==active)$('gq').value='';
-  if(ME&&k!==active)logEvt('Navigation','Opened page',TITLES[k]);
+  if(ME&&k!==active){const secs=Math.round((Date.now()-TAB_AT)/1000);logEvt('Navigation','Opened page',TITLES[k]+(active?` (from ${TITLES[active]} after ${secs<90?secs+' s':Math.round(secs/60)+' min'})`:''))}TAB_AT=Date.now();
   active=k;$('ttl').textContent=TITLES[k];
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));
   document.querySelectorAll('[data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===k));
@@ -661,6 +774,266 @@ $('gurl').onchange=()=>{try{sessionStorage.setItem('gurl',$('gurl').value)}catch
 $('sid').onchange=()=>{try{sessionStorage.setItem('sid',$('sid').value)}catch(e){}};
 try{$('sid').value=sessionStorage.getItem('sid')||'';$('gurl').value=sessionStorage.getItem('gurl')||''}catch(e){}
 
+/* ---------- All User List (getAllContactCenterUsers) + Groups + Group Manager & Users ---------- */
+let ALLU_SRC=null,ALLU_RAW=null,ALLU_KEYS=null,AMU_PRIMARY=false,ALLU_COLS=[],ALLU_COLS_ALL=[],GROUPIDX={},GROUPS_N=0,GMSUM=[],GMDET=[];
+function rolesInto(boxId,rows){
+  const m={};rows.forEach(r=>{const k=r['User Role']||'(no role)';m[k]=(m[k]||0)+1});const rc=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+  $(boxId).innerHTML=rc.length?`<button class="btn" data-role="">All users <b>${rows.length.toLocaleString()}</b></button>`+rc.map(([r,n])=>`<button class="btn" data-role="${esc(r)}">${esc(r)} <b>${n.toLocaleString()}</b></button>`).join(''):''}
+const fmtStatus=(k,v)=>{const s=String(v??'').trim();if(/^(true|false)$/i.test(s)){const t=/^true$/i.test(s);return(/deleted|disabled|locked/i.test(k)?!t:t)?'Active':'Inactive'}return s};
+function buildAllUsers(){
+  if(!ALLU_SRC||!AMUSERS||!ALLU_KEYS)return;
+  const hs=colsOf(ALLU_SRC),stk=keyBy(hs,[/(^|\.)(userstatus|status|isactive|active|isenabled|enabled|isdeleted|disabled)$/i]),emk=keyBy(hs,[/(^|\.)(email|emailid|emailaddress|mail)$/i]);
+  const m={};ALLU_SRC.forEach(r=>{const id=low(r[ALLU_KEYS.idk]);if(id&&!m[id])m[id]=r});
+  const out=AMUSERS.map(a=>{const r=m[low(a.id)]||{},u=DB?DB.users[low(a.id)]:null,o=OWNIDX[low(a.id)];
+    return{'User ID':a.id,'User Name':a.name,'User Role':a.role,...(stk?{'Status':fmtStatus(stk,r[stk])}:{}),...(emk?{'Email':String(r[emk]??'')}:{}),'Campaigns Assigned':u?Object.keys(u.camps).length:0,'Own List ID':o?o.id:'',...r}});
+  ALLU_COLS=['User ID','User Name','User Role',...(stk?['Status']:[]),...(emk?['Email']:[]),'Campaigns Assigned','Own List ID'];ALLU_COLS_ALL=colsOf(out);
+  TAB.allusers.all=out;TAB.allusers.cols=allCols();TAB.allusers.rows=out;
+  $('auTitleH').textContent=`All User List (${out.length.toLocaleString()})`;rolesInto('auRoles',out)}
+const allCols=()=>($('auAll').checked&&can('login')&&can('gm'))?ALLU_COLS_ALL:ALLU_COLS;
+async function loadAllUsers(auto){
+  const st=$('auStat'),bx=$('auBox'),t0=performance.now();st.innerHTML='<span class="chip wa">Loading…</span>';bx.style.display='none';
+  try{
+    const res=await fetch(BASE+'/cc/contactCenterUsers/getAllContactCenterUsers',{headers:{accept:'application/json',sessionId:$('sid').value.trim()}});
+    const txt=await res.text();let j=null;try{j=JSON.parse(txt)}catch(e){}
+    if(!res.ok)throw new Error('HTTP '+res.status+' '+res.statusText);if(j===null)throw new Error('The reply is not JSON.');
+    const rows=toRows(j);if(!rows.length)throw new Error('The reply contains no users.');
+    const x=ingestAmu(rows,'the Ameyo user list');if(x.err)throw new Error(x.err);
+    AMU_PRIMARY=true;ALLU_SRC=rows;ALLU_RAW=j;ALLU_KEYS=x;
+    st.innerHTML=`<span class="chip ok">${res.status} OK</span> &nbsp;⏱ ${((performance.now()-t0)/1000).toFixed(2)} s · 👥 ${AMUSERS.length.toLocaleString()} users`;
+    bx.style.display='block';bx.className='box info';bx.textContent='Fields used: '+x.msg+'.'+(AMUSERS.length<=3?'\n⚠ Very few users came back. Click “View JSON” to see what Ameyo returned.':'');
+    afterAmu();saveAmuSnapshot();logEvt('Data','Loaded all Ameyo users',`${AMUSERS.length} users`)}
+  catch(e){st.innerHTML='<span class="chip bad">Failed</span>';bx.style.display='block';bx.className='box errb';
+    bx.textContent=(e instanceof TypeError?'Could not reach Ameyo from the browser (network / CORS). ':'')+e.message;if(!auto)drawTab('allusers')}}
+$('auLoad').onclick=()=>loadAllUsers(false);
+$('auAll').onchange=()=>{TAB.allusers.cols=allCols();TAB.allusers.page=0;drawTab('allusers')};
+$('auRoles').onclick=e=>{const b=e.target.closest('[data-role]');if(!b)return;$('gq').value=b.dataset.role==='(no role)'?'':b.dataset.role;TAB.allusers.page=0;drawTab('allusers')};
+$('auJson').onclick=()=>{const raw=$('auRaw'),show=raw.style.display==='none';if(show)raw.textContent=ALLU_RAW?JSON.stringify(ALLU_RAW,null,2).slice(0,400000):'Nothing loaded yet.';raw.style.display=show?'block':'none';$('tv-allusers').style.display=show?'none':'';$('pg-allusers').style.display=show?'none':'';$('auJson').textContent=show?'View table':'View JSON'};
+
+async function loadGroups(auto){
+  const st=$('gStat');
+  try{
+    const res=await fetch(BASE+'/group/getAllAvailableGroups?ts='+Date.now(),{headers:{accept:'application/json',sessionId:$('sid').value.trim()}});
+    const txt=await res.text();let j=null;try{j=JSON.parse(txt)}catch(e){}
+    if(!res.ok)throw new Error('HTTP '+res.status+' '+res.statusText);if(j===null)throw new Error('The reply is not JSON.');
+    const rows=toRows(j),hs=colsOf(rows),gid=keyBy(hs,[/(^|\.)(groupid|id)$/i]),gnm=keyBy(hs,[/(^|\.)(groupname|name|displayname|groupdisplayname)$/i]);
+    GROUPS_RAW=j;GROUPIDX={};GROUPS_N=rows.length;
+    rows.forEach(r=>{const name=gnm?String(r[gnm]??'').trim():'',id=gid?String(r[gid]??''):'';if(!name&&!id)return;const mem=[];
+      Object.keys(r).forEach(k=>{if(/(users|members|agents|userids|loginids)/i.test(nk(k))&&/^\[/.test(String(r[k]))){try{JSON.parse(r[k]).forEach(x=>mem.push(x&&typeof x==='object'?(x.userId||x.loginId||x.id||x.name):x))}catch(e){}}});
+      GROUPIDX[low(name||id)]={id,name,members:mem.filter(Boolean).map(String)}});
+    st.textContent=gmStatText();buildGm();drawTab('gmgr');logEvt('Data','Loaded Ameyo groups',`${rows.length} groups`)}
+  catch(e){GROUPS_N=0;st.textContent=gmStatText()+' · Groups API: '+(e instanceof TypeError?'could not be reached (network / CORS)':e.message)}}
+const gmStatText=()=>`Hierarchy: ${HIER?HIER.length.toLocaleString()+' users':'not loaded'} · Groups: ${GROUPS_N?GROUPS_N.toLocaleString()+' loaded':'not loaded'}`;
+function buildGm(){
+  GMSUM=[];GMDET=[];const cap=t=>t.length>1500?t.slice(0,1500)+'…':t,isGM=r=>/group[\s_\-]*manager/i.test(r['User Role']||'');
+  const mk=(name,id,gid,us)=>{const n=re=>us.filter(u=>re.test(u['User Role']||'')).length,s=n(/supervisor/i),e=n(/executive/i);
+    GMSUM.push({'Group Manager':name,'Group Manager ID':id,'Group ID':gid,'Users Assigned':us.length,'Supervisors':s,'Executives':e,'Other Roles':us.length-s-e,'Assigned Users':cap(us.map(u=>u['User Name']||u['User ID']).join(', '))});
+    us.forEach(u=>GMDET.push({'Group Manager':name,'Group Manager ID':id,'Group ID':gid,'User ID':u['User ID'],'User Name':u['User Name'],'User Role':u['User Role'],'Supervisor':u['Supervisor']||''}))};
+  if(HIER){
+    const key=r=>`${r['User ID']}${r['User Name']?` (${r['User Name']})`:''}`,by={};
+    HIER.forEach(r=>{const g=r['Group Manager'];if(g)(by[g]=by[g]||[]).push(r)});
+    const srt=a=>a.slice().sort((x,y)=>String(x['User Role']).localeCompare(String(y['User Role']))||String(x['User Name']).localeCompare(String(y['User Name'])));
+    HIER.filter(isGM).forEach(g=>{const gi=GROUPIDX[low(g['User Name'])]||GROUPIDX[low(g['User ID'])];mk(g['User Name']||g['User ID'],g['User ID'],gi?gi.id:'',srt(by[key(g)]||[]))});
+    const none=HIER.filter(r=>!isGM(r)&&!r['Group Manager']&&!/administrator/i.test(r['User Role']||''));if(none.length)mk('(No Group Manager)','','',srt(none))}
+  else if(Object.keys(GROUPIDX).length){
+    Object.values(GROUPIDX).forEach(g=>{const us=g.members.map(id=>{const a=AMIDX[low(id)];return{'User ID':id,'User Name':a?a.name:'','User Role':a?a.role:''}});mk(g.name||g.id,'',g.id,us)})}
+  GMSUM.sort((a,b)=>(a['Group Manager'][0]==='(')-(b['Group Manager'][0]==='(')||String(a['Group Manager']).toLowerCase().localeCompare(String(b['Group Manager']).toLowerCase()));
+  TAB.gmgr.all=GMSUM;applyFilters();$('gStat').textContent=gmStatText()}
+$('gmView').onchange=()=>{applyFilters();TAB.gmgr.page=0;drawTab('gmgr')};
+function gmRaw(w){const pre=$('gmRaw'),src=w==='h'?HIER_RAW:GROUPS_RAW,show=pre.style.display==='none'||pre.dataset.w!==w;pre.dataset.w=w;
+  if(show){pre.textContent=src?JSON.stringify(src,null,2).slice(0,400000):'Nothing loaded yet.';pre.style.display='block'}else pre.style.display='none';
+  $('tv-gmgr').style.display=$('pg-gmgr').style.display=pre.style.display==='block'?'none':''}
+$('gmJsonH').onclick=()=>gmRaw('h');$('gmJsonG').onclick=()=>gmRaw('g');
+$('gmLoad').onclick=async()=>{await loadHier(false);await loadGroups(false);drawTab('gmgr')};
+
+/* ---------- User Hierarchy (cc/contactCenterHierarchy/getAllUsers) ---------- */
+let HIER=null,HIER_RAW=null,HIER_COLS=[],HIERIDX={},GROUPS_RAW=null;
+function hierRows(j){
+  const out=[],idOf=o=>{const k=Object.keys(o).find(k=>/^(userid|loginid|userloginid)$/i.test(nk(k))&&typeof o[k]==='string'&&o[k]);return k?o[k]:''};
+  const nameOf=o=>{const k=Object.keys(o).find(k=>/^(username|fullname|displayname|name)$/i.test(nk(k))&&typeof o[k]==='string'&&o[k]&&!String(o[k]).includes('@'));return k?o[k]:''};
+  const asUser=o=>{if(idOf(o))return o;const u=o.user;return(u&&typeof u==='object'&&!Array.isArray(u)&&idOf(u))?u:null};
+  (function walk(x,par,lvl){
+    if(Array.isArray(x)){x.forEach(v=>walk(v,par,lvl));return}
+    if(!x||typeof x!=='object')return;
+    const u=asUser(x);let me=par,l=lvl;
+    if(u){
+      const row={},put=(o,skip)=>Object.keys(o).forEach(k=>{if(k===skip)return;const v=o[k];if(Array.isArray(v)&&v.some(i=>i&&typeof i==='object'))return;
+        if(v&&typeof v==='object'&&!Array.isArray(v))Object.assign(row,flat({[k]:v}));else row[k]=Array.isArray(v)?JSON.stringify(v):v});
+      if(u!==x)put(x,'user');put(u);
+      row.__pid=par?par.id:'';row.__pname=par?par.name:'';out.push(row);me={id:idOf(u),name:nameOf(u)};l=lvl+1}
+    for(const k in x){if(u&&u!==x&&k==='user')continue;const v=x[k];if(v&&typeof v==='object')walk(v,me,l)}})(j,null,0);
+  return out.length?out:toRows(j).map(r=>({...r,__pid:'',__pname:''}))}
+function hierBuild(rows){
+  const hs=colsOf(rows).filter(h=>!h.startsWith('__')),sample=rows.slice(0,50),at=k=>sample.filter(r=>String(r[k]??'').includes('@')).length/sample.length;
+  const idc=hs.filter(h=>/(^|\.)(userid|loginid|userloginid|loginname|username|email|id)$/i.test(nk(h)));
+  let idk=idc.slice().sort((a,b)=>at(b)-at(a))[0];if(idk&&at(idk)===0)idk=idc.find(h=>/(userid|loginid|userloginid|loginname)$/i.test(nk(h)))||idc[0];
+  if(!idk)return{err:'Could not find a user ID field. Fields found: '+hs.join(', ')};
+  const nmk=hs.filter(h=>h!==idk&&/(^|\.)(fullname|displayname|username|name)$/i.test(nk(h))).sort((a,b)=>at(a)-at(b))[0];
+  const rlk=keyBy(hs,[/(^|\.)(userrole|rolename|roledisplayname|userrolename)$/i,/role.*name$/i,/(^|\.)roles?$/i,/(^|\.)usertype$/i]);
+  const pk=keyBy(hs,[/(^|\.)(parentuserid|parentid|manageruserid|managerid|reportsto|reportingmanager|reportingto|supervisorid|supervisor|manager|parent)$/i]);
+  const map={};rows.forEach(r=>{const id=low(r[idk]);if(id&&!map[id])map[id]=r});
+  const nm=r=>nmk?String(r[nmk]??'').trim():'',disp=r=>`${r[idk]}${nm(r)?` (${nm(r)})`:''}`,role=r=>rlk?normRole(r[rlk]):'';
+  const out=rows.map(r=>{
+    const chain=[];let cur=r;const seen=new Set([low(r[idk])]);
+    for(let i=0;i<25;i++){const pid=low(cur.__pid||(pk?cur[pk]:''));if(!pid||seen.has(pid))break;seen.add(pid);const pr=map[pid];if(!pr)break;chain.push(pr);cur=pr}
+    const gm=chain.find(a=>/group[\s_\-]*manager/i.test(role(a))),sup=chain.find(a=>/supervisor/i.test(role(a)));
+    const parent=chain[0]?disp(chain[0]):(r.__pid?`${r.__pid}${r.__pname?` (${r.__pname})`:''}`:(pk&&r[pk]?String(r[pk]):''));
+    const raw={};Object.keys(r).forEach(k=>{if(!k.startsWith('__'))raw[k]=r[k]});
+    return{'User ID':String(r[idk]??''),'User Name':nm(r),'User Role':role(r),'Reports To':parent,'Group Manager':gm?disp(gm):'','Supervisor':sup?disp(sup):'','Level':chain.length,...raw}});
+  const has=k=>out.some(r=>r[k]!==''&&r[k]!==0&&r[k]!=null);
+  const compact=['User ID','User Name','User Role',...['Reports To','Group Manager','Supervisor'].filter(has),...(has('Reports To')?['Level']:[])];
+  return{rows:out,compact,all:colsOf(out),det:`ID “${idk}”, name “${nmk||'-'}”, role “${rlk||'not found'}”, reports-to “${pk||(rows.some(r=>r.__pid)?'from nesting':'none found')}”`}}
+function hierCols(){return($('hAll').checked&&can('login')&&can('gm'))?HIER_COLS_ALL:HIER_COLS}
+let HIER_COLS_ALL=[];
+async function loadHier(auto){
+  const st=$('hStat'),bx=$('hBox'),t0=performance.now();st.innerHTML='<span class="chip wa">Loading…</span>';bx.style.display='none';
+  try{
+    const res=await fetch(BASE+'/cc/contactCenterHierarchy/getAllUsers',{headers:{accept:'application/json',sessionId:$('sid').value.trim()}});
+    const txt=await res.text();let j=null;try{j=JSON.parse(txt)}catch(e){}
+    if(!res.ok)throw new Error('HTTP '+res.status+' '+res.statusText);if(j===null)throw new Error('The reply is not JSON.');
+    const b=hierBuild(hierRows(j));if(b.err)throw new Error(b.err);
+    HIER_RAW=j;HIER=b.rows;HIERIDX={};b.rows.forEach(r=>{HIERIDX[low(r['User ID'])]=r});HIER_COLS=b.compact;HIER_COLS_ALL=b.all;TAB.hier.all=b.rows;TAB.hier.cols=hierCols();applyFilters();TAB.hier.page=0;
+    const ms=((performance.now()-t0)/1000).toFixed(2);
+    st.innerHTML=`<span class="chip ok">${res.status} OK</span> &nbsp;⏱ ${ms} s · 👥 ${b.rows.length.toLocaleString()} users`;
+    bx.style.display='block';bx.className='box info';bx.textContent='Fields used: '+b.det+'.'+(b.rows.length<=3?'\n⚠ Very few users came back. Click “View JSON” to see exactly what Ameyo returned.':'');
+    if($('hUse').checked){
+      const x=AMU_PRIMARY?{}:ingestAmu(b.rows.map(r=>({'User ID':r['User ID'],'User Name':r['User Name'],'User Role':r['User Role']})),'the Ameyo hierarchy API');
+      if(!x.err){let n=0;b.rows.forEach(r=>{if(r['Group Manager']){FM[low(r['User ID'])]=r['Group Manager'];n++}});
+        bx.textContent+=`\n✅ Used for User Management, roles${n?` and Group Manager (${n} users)`:''}.`;afterAmu();saveAmuSnapshot()}}
+    renderHierRoles();logEvt('Data','Loaded user hierarchy',`${b.rows.length} users`);
+    if(!$('hUse').checked)drawTab('hier')}
+  catch(e){st.innerHTML='<span class="chip bad">Failed</span>';bx.style.display='block';bx.className='box errb';
+    bx.textContent=(e instanceof TypeError?'Could not reach Ameyo from the browser (network / CORS). ':'')+e.message+(auto?'':'\nIf Ameyo also needs the cookie from your curl, a web page cannot send it. Ask your Ameyo admin to allow this site or accept the sessionId header alone.');
+    if(!auto)drawTab('hier')}}
+function renderHierRoles(){
+  const m={};(HIER||[]).forEach(r=>{const k=r['User Role']||'(no role)';m[k]=(m[k]||0)+1});
+  const rc=Object.entries(m).sort((a,b)=>b[1]-a[1]),tot=(HIER||[]).length;
+  $('hRoles').innerHTML=rc.length?`<button class="btn" data-role="">All users <b>${tot.toLocaleString()}</b></button>`+rc.map(([r,n])=>`<button class="btn" data-role="${esc(r)}">${esc(r)} <b>${n.toLocaleString()}</b></button>`).join(''):''}
+$('hRoles').onclick=e=>{const b=e.target.closest('[data-role]');if(!b)return;$('gq').value=b.dataset.role==='(no role)'?'':b.dataset.role;TAB.hier.page=0;drawTab('hier')};
+$('hLoad').onclick=()=>loadHier(false);
+$('hAll').onchange=()=>{TAB.hier.cols=hierCols();TAB.hier.page=0;drawTab('hier')};
+$('hJson').onclick=()=>{const raw=$('hRaw'),show=raw.style.display==='none';if(show)raw.textContent=HIER_RAW?JSON.stringify(HIER_RAW,null,2).slice(0,400000):'Nothing loaded yet.';raw.style.display=show?'block':'none';$('tv-hier').style.display=show?'none':'';$('pg-hier').style.display=show?'none':'';$('hJson').textContent=show?'View table':'View JSON'};
+
+/* ---------- User Own List + Campaigns / Processes tables ---------- */
+const OWNCOLS=['User ID','User Name','User Role','Own List Name','Own List ID','Campaigns','Campaign Count','Status'];
+const OWNLCOLS=['Campaign','ID','Lead Name','Lead Status','Priority','Weightage','Max Attempts','Queue Mapping','User Mapping','User Name','User Role'];
+let OWNIDX={},OWN_U=[],OWN_L=[];
+const nlogin=s=>low(s).replace(/\.prod$/,'');
+function buildOwn(){
+  const users=new Map(),put=(id,name,role)=>{const k=nlogin(id);if(!k||users.has(k))return;users.set(k,{id,name,role})};
+  if(AMUSERS)AMUSERS.forEach(u=>put(u.id,u.name,u.role));
+  Object.values(DB.users).forEach(u=>put(u.id,u.name,roleOf(u)));
+  DB.lists.forEach(L=>L.users.forEach(m=>put(m.uid,m.name,'')));
+  const byName={};DB.lists.forEach(L=>{const k=nlogin(L.name);if(k)(byName[k]=byName[k]||[]).push(L)});
+  OWNIDX={};OWN_U=[];
+  users.forEach((u,k)=>{
+    const m=byName[k]||[],ids=[...new Set(m.map(L=>L.leadId))],camps=[...new Set(m.map(L=>L.cname))].sort(),st=!m.length?'No own list':m.some(L=>!L.off)?'Found':'Disabled only';
+    OWNIDX[low(u.id)]={name:m.length?m[0].name:'',id:ids.join(', '),camps,status:st};
+    OWN_U.push({'User ID':u.id,'User Name':u.name,'User Role':u.role||roleOf({id:u.id})||'','Own List Name':m.length?m[0].name:'','Own List ID':ids.join(', '),'Campaigns':camps.join(' | '),'Campaign Count':camps.length,'Status':st})});
+  Object.keys(byName).filter(k=>k.includes('@')&&!users.has(k)).forEach(k=>{const m=byName[k],ids=[...new Set(m.map(L=>L.leadId))],camps=[...new Set(m.map(L=>L.cname))].sort();
+    OWN_U.push({'User ID':'','User Name':'(no matching user)','User Role':'','Own List Name':m[0].name,'Own List ID':ids.join(', '),'Campaigns':camps.join(' | '),'Campaign Count':camps.length,'Status':'No matching user'})});
+  OWN_U.sort((a,b)=>(String(a['User ID']||'￿')+a['Own List Name']).toLowerCase().localeCompare((String(b['User ID']||'￿')+b['Own List Name']).toLowerCase()));
+  TAB.own.all=OWN_U;
+  const n2=v=>{const x=Number(v);return isNaN(x)?Infinity:x};
+  OWN_L=DB.lists.map(L=>{const k=nlogin(L.name),personal=!!k&&(users.has(k)||L.users.some(m=>nlogin(m.uid)===k));
+    const r={'Campaign':L.cname,'ID':L.leadId,'Lead Name':L.name,'Lead Status':L.off?'Disabled':'Enabled','Priority':L.prio,'Weightage':L.weight,'Max Attempts':L.maxAtt,'Queue Mapping':L.queue||'Nothing Selected',
+      'User Mapping':L.users.length?L.users.map(m=>m.uid).join(', '):'---','User Name':L.users.map(m=>m.name).join(', '),'User Role':L.users.map(m=>roleOf({id:m.uid})).filter(Boolean).join(', ')};
+    Object.defineProperty(r,'_p',{value:personal});return r})
+    .sort((a,b)=>String(a.Campaign).toLowerCase().localeCompare(String(b.Campaign).toLowerCase())||n2(a.ID)-n2(b.ID));
+  const sel=$('ownC'),cur=sel.value,cn=[...new Set(DB.camps.map(c=>c.name))].sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase()));
+  sel.innerHTML='<option value="">All campaigns</option>'+cn.map(x=>`<option>${esc(x)}</option>`).join('');sel.value=cn.includes(cur)?cur:'';
+  applyFilters()}
+function applyOwn(){
+  const v=$('ownV').value,u=v==='users';
+  $('ownF').style.display=u?'':'none';$('ownC').style.display=u?'none':'';$('ownAllL').style.display=u?'none':'';
+  let info='';
+  if(u){TAB.own.cols=OWNCOLS;TAB.own.file='user_own_list';TAB.own.rows=$('ownF').value?OWN_U.filter(r=>r.Status===$('ownF').value):OWN_U;
+    const w=OWN_U.filter(r=>r.Status==='Found').length,n=OWN_U.filter(r=>r.Status==='No own list').length;
+    info=`${OWN_U.filter(r=>r['User ID']).length.toLocaleString()} users · ${w.toLocaleString()} with an own list · ${n.toLocaleString()} without`+(AMUSERS?'':' · connect the Ameyo user list to include every user')}
+  else{TAB.own.cols=OWNLCOLS;TAB.own.file='lead_management';const c=$('ownC').value,all=$('ownAll').checked;
+    TAB.own.rows=OWN_L.filter(r=>(all||r._p)&&(!c||r.Campaign===c));
+    const cl=OWN_L.filter(r=>!c||r.Campaign===c),off=cl.filter(r=>r['Lead Status']==='Disabled').length;
+    info=`${TAB.own.rows.length.toLocaleString()} rows shown`+(c?` · ${c} has ${cl.length.toLocaleString()} lists in Ameyo (${(cl.length-off).toLocaleString()} enabled, ${off.toLocaleString()} disabled)`:` · ${OWN_L.length.toLocaleString()} lists in total`)}
+  $('ownInfo').textContent=info}
+['ownV','ownC','ownAll','ownF'].forEach(id=>$(id).onchange=()=>{applyFilters();TAB.own.page=0;drawTab('own')});
+function buildCamps(){
+  const lc={};DB.lists.forEach(L=>{(lc[L.cid]=lc[L.cid]||[]).push(L)});
+  const rows=DB.camps.map(c=>{const ls=lc[c.id]||[],off=ls.filter(L=>L.off).length;
+    return{'Campaign ID':c.id,'Campaign Name':c.name,'Process ID':c.pid,'Process Name':c.pname,'Users Assigned':(DB.members[c.id]||[]).length,'Lists':ls.length,'Enabled Lists':ls.length-off,'Disabled Lists':off,'Lists Not Allocated':ls.filter(L=>!L.users.length).length}})
+    .sort((a,b)=>String(a['Campaign Name']).toLowerCase().localeCompare(String(b['Campaign Name']).toLowerCase()));
+  TAB.camps.all=TAB.camps.rows=rows;
+  const pr=DB.procs.map(p=>{const cs=DB.camps.filter(c=>String(c.pid)===String(p.id)),ids=new Set(cs.map(c=>c.id)),us=new Set();
+    cs.forEach(c=>(DB.members[c.id]||[]).forEach(m=>us.add(m.key)));const ls=DB.lists.filter(L=>ids.has(L.cid));
+    return{'Process ID':p.id,'Process Name':p.name,'Campaigns':cs.length,'Users':us.size,'Lists':ls.length,'Disabled Lists':ls.filter(L=>L.off).length,'Campaign Names':cs.map(c=>c.name).join(' | ')}})
+    .sort((a,b)=>String(a['Process Name']).toLowerCase().localeCompare(String(b['Process Name']).toLowerCase()));
+  TAB.procs.all=TAB.procs.rows=pr}
+
+/* ---------- User List Status (Campaign Name / Lead Name / Lead ID) ---------- */
+const LSC=['Campaign Name','Lead Name','Lead ID'],LSF=['Campaign Name','Lead Name','Lead ID','Campaign ID','Campaign Lead ID','Process','Status','Allocated Users'];
+function buildLs(){
+  const rows=[],who=m=>can('login')?`${m.name} (${m.uid})`:m.name;
+  const add=(L,st)=>rows.push({'Campaign Name':L.cname,'Lead Name':L.name,'Lead ID':L.leadId,'Campaign ID':L.cid,'Campaign Lead ID':L.clid,'Process':L.pname||L.pid,'Status':st,'Allocated Users':L.users.map(who).join(', ')});
+  DB.lists.forEach(L=>add(L,L.off?'Disabled':'Enabled'));
+  const n=v=>{const x=Number(v);return isNaN(x)?Infinity:x};
+  rows.sort((a,b)=>n(a['Lead ID'])-n(b['Lead ID'])||String(a['Campaign Name']).localeCompare(String(b['Campaign Name']))||String(a['Lead Name']).localeCompare(String(b['Lead Name'])));
+  TAB.ls.all=rows;applyFilters()}
+['lsCompact','lsDis'].forEach(id=>$(id).onchange=()=>{applyFilters();TAB.ls.page=0;drawTab('ls')});
+
+/* ---------- UI activity tracking (clicks, filters, paging) ---------- */
+let TAB_AT=Date.now(),lastUI='',lastUIt=0;
+function logUI(act,det){
+  if(!ME)return;const key=act+'|'+det,now=Date.now();if(key===lastUI&&now-lastUIt<800)return;lastUI=key;lastUIt=now;
+  logEvt('UI',act,`${det} — on ${TITLES[active]||active}`)}
+const SKIP_CLICK=new Set(['load','auBtn','xls','csv','lgxls','lgcsv','uxls','ucsv','ubak','xrun','umLoad','dbsync','lgclr','umSave','umCancel','umClose']);
+const SEL_NAMES={lgc:'Log category',lgu:'Log user',dbs:'Database table',xapi:'Explorer API'};
+const uiText=el=>String(el.getAttribute('title')||el.getAttribute('aria-label')||el.textContent||el.id||'').replace(/\s+/g,' ').trim().slice(0,80);
+document.addEventListener('click',e=>{
+  if(!ME)return;
+  const el=e.target.closest('button,.btn,.tile,.lrow,summary,tr[data-u],[data-a]');
+  if(!el||el.closest('#auth')||el.closest('[data-tab]')||SKIP_CLICK.has(el.id)||el.tagName==='INPUT')return;
+  if(el.hasAttribute('data-a')){if(el.dataset.a==='edit'){const tr=el.closest('tr');logUI('Opened edit form for user',tr?tr.children[1].textContent:'')}return}
+  if(el.classList.contains('tile')){logUI('Clicked card',(el.querySelector('span')||el).textContent.trim());return}
+  if(el.classList.contains('lrow')){logUI('Opened search result',(el.querySelector('b')||el).textContent.trim());return}
+  if(el.matches('tr[data-u]')){logUI('Opened user row',el.dataset.u);return}
+  logUI(el.tagName==='SUMMARY'?'Toggled section':'Clicked',uiText(el))},true);
+document.addEventListener('change',e=>{
+  if(!ME)return;const t=e.target;if(t.closest('#auth')||t.closest('#um')||t.type==='password'||t.type==='file'||t.tagName==='TEXTAREA')return;
+  if(t.tagName==='SELECT'){logUI('Changed filter',`${SEL_NAMES[t.id]||t.getAttribute('title')||t.id}: ${t.options[t.selectedIndex].text}`)}
+  else if(t.type==='checkbox'){const l=t.closest('label');logUI('Toggled option',`${l?l.textContent.replace(/\s+/g,' ').trim():t.id}: ${t.checked?'on':'off'}`)}
+  else if(t.type==='date'){logUI('Changed date filter',`${t.id==='lgf'?'From':'To'}: ${t.value||'(cleared)'}`)}},true);
+document.addEventListener('visibilitychange',()=>{if(BK&&document.hidden)flushLogs()});
+
+/* ---------- people summary for Activity Logs ---------- */
+async function renderLogUsers(){
+  const el=$('lgUsers');let us=getUsers();
+  if(BK&&!USERS_LOADED){try{await refreshUsers();us=USERS}catch(e){}}
+  const st={};
+  TAB.logs.all.forEach(r=>{const k=low(r.User);if(!k)return;const o=st[k]=st[k]||{n:0,last:0,what:'',logins:0,fails:0};
+    o.n++;if(r._ts>=o.last){o.last=r._ts;o.what=r.Action+(r.Details?' — '+r.Details:'')}if(r.Action==='Login')o.logins++;if(/failed|blocked/i.test(r.Action))o.fails++});
+  const known=new Set(us.map(u=>low(u.login))),now=Date.now();
+  const rows=us.map(u=>{const o=st[low(u.login)]||{n:0,last:0,what:'',logins:0,fails:0};return{u,o}}).sort((a,b)=>b.o.last-a.o.last||a.u.name.localeCompare(b.u.name));
+  const other=Object.keys(st).filter(k=>!known.has(k)),on=other.reduce((n,k)=>n+st[k].n,0);
+  const cut=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
+  el.innerHTML=`<div class="lt" style="margin-top:6px">People in Users &amp; Access (${us.length}) — click a row to see only that person's activity</div>
+   <div class="tw" style="max-height:290px"><table><thead><tr><th>Name</th><th>Login ID</th><th>Role</th><th>Account</th><th>Events</th><th>Sign-ins</th><th>Failed</th><th>Last activity</th><th>What they did last</th></tr></thead><tbody>
+   ${rows.map(({u,o})=>`<tr data-login="${esc(u.login)}" style="cursor:pointer"><td>${esc(u.name)}</td><td>${esc(u.login)}</td><td>${u.role==='admin'?'Admin':'Standard'}</td><td><span class="chip ${u.status==='active'?'ok':'bad'}">${u.status==='active'?'Active':'Disabled'}</span></td>
+    <td>${o.n}</td><td>${o.logins}</td><td>${o.fails?`<span class="chip bad">${o.fails}</span>`:0}</td>
+    <td>${o.last?(now-o.last<300000?'<span class="chip ok">Active now</span> ':'')+esc(fd(new Date(o.last).toISOString())):'<span style="color:var(--mu)">No activity yet</span>'}</td><td>${esc(cut(o.what,110))}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">No users yet</td></tr>'}
+   ${other.length?`<tr><td colspan="9" style="color:var(--mu)">Also in the log but not in Users &amp; Access (deleted accounts or unknown sign-in attempts): ${esc(other.slice(0,8).join(', '))}${other.length>8?' …':''} — ${on} events</td></tr>`:''}
+   </tbody></table></div>`}
+$('lgUsers').onclick=e=>{const r=e.target.closest('[data-login]');if(!r)return;const sel=$('lgu'),v=r.dataset.login;
+  if(![...sel.options].some(o=>o.value===v)){const o=document.createElement('option');o.textContent=v;sel.appendChild(o)}
+  sel.value=v;TAB.logs.page=0;drawLogs();$('tv-logs').scrollIntoView({behavior:'smooth',block:'start'})};
+let lgInt=null;
+$('lgRef').onclick=()=>renderLogs();
+$('logNote').onclick=async e=>{
+  if(e.target.id!=='bkSave')return;const u=($('bkUrl').value||'').trim(),m=$('bkMsg');
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){m.textContent='That does not look like an Apps Script web app address. It should start with https://script.google.com/ and end with /exec.';return}
+  m.textContent='Testing…';
+  try{const r=await fetch(u,{method:'POST',body:JSON.stringify({action:'status'})});const j=await r.json();if(!j.ok)throw new Error(j.error||'unexpected reply');
+    try{localStorage.setItem('ameyo_backend_url',u)}catch(x){}m.textContent='Connected. Reloading… (you will be asked to sign in against the new database)';setTimeout(()=>location.reload(),600)}
+  catch(err){m.textContent='Could not connect: '+(err instanceof TypeError?'the browser was blocked or offline. Check the address and that the script is deployed with access set to "Anyone".':err.message)}};
+$('lgAuto').onchange=()=>{clearInterval(lgInt);if($('lgAuto').checked)lgInt=setInterval(()=>{if(active==='logs')renderLogs(true)},15000)};
+
 /* ---------- Ameyo user list (User Management) + data check ---------- */
 let AMUSERS=null,AMU_SRC='',AMIDX={};
 const nk=k=>String(k).replace(/[\s_\-]+/g,'');
@@ -678,7 +1051,7 @@ function ingestAmu(rows,src){
   const seen=new Set(),list=[];
   rows.forEach(r=>{const id=String(r[idk]??'').trim();if(!id||seen.has(low(id)))return;seen.add(low(id));list.push({id,name:nmk?String(r[nmk]??'').trim():'',role:rlk?normRole(r[rlk]):''})});
   AMUSERS=list;AMU_SRC=src;AMIDX={};list.forEach(u=>AMIDX[low(u.id)]=u);
-  return{msg:`columns used: ID “${idk}”, name “${nmk||'-'}”, role “${rlk||'not found'}”`}}
+  return{msg:`ID “${idk}”, name “${nmk||'-'}”, role “${rlk||'not found'}”`,idk,nmk,rlk}}
 const roleOf=u=>{const a=AMIDX[low(u.id)];return(a&&a.role)||u.utype||''};
 function findTotal(j,d=0){if(!j||typeof j!=='object'||d>3)return null;for(const k in j){if(/^total(count|records|elements|rows|users)?$/i.test(k)&&Number(j[k])>0)return Number(j[k])}for(const k in j){const t=findTotal(j[k],d+1);if(t)return t}return null}
 function buildUm(){
@@ -686,25 +1059,23 @@ function buildUm(){
   const src=AMUSERS||(DB?Object.values(DB.users).map(u=>({id:u.id,name:u.name,role:u.utype||''})):[]);
   const rows=src.map(a=>{const u=idx[low(a.id)];return{'User ID':a.id,'User Name':a.name||(u?u.name:''),'User Role':a.role||(u&&u.utype)||'','Campaigns Assigned':u?Object.keys(u.camps).length:0,'Lists Assigned':u?Object.keys(u.lists).length:0}})
     .sort((a,b)=>String(a['User ID']).toLowerCase().localeCompare(String(b['User ID']).toLowerCase()));
-  TAB.um.all=TAB.um.rows=rows;
+  TAB.um.all=TAB.um.rows=rows;renderRoles();
   $('umTitleH').textContent=`User Management (${rows.length.toLocaleString()})`;
   const b=$('umBox');b.style.display='block';
   if(AMUSERS){const inC=rows.filter(r=>r['Campaigns Assigned']>0).length;b.className='box info';
     b.textContent=`✅ ${AMUSERS.length.toLocaleString()} Ameyo users loaded from ${AMU_SRC}. ${inC.toLocaleString()} are assigned to at least one campaign, ${(AMUSERS.length-inC).toLocaleString()} are not.`}
   else if(DB){b.className='box warn';b.textContent=`ℹ Showing only the ${rows.length.toLocaleString()} users found in campaign assignments. To list ALL users (for example 602) with their roles, open “Connect the Ameyo User Management list” above.`}
   else{b.className='box info';b.textContent='Click Load All Data, or connect the Ameyo User Management list above.'}}
-function afterAmu(){
-  if(DB){
-    buildViews();
-    drawAll();
-  }else{
-    buildUm();
-    drawTab('um');
-  }
-  // Refresh the dashboard in both database and standalone GitHub Pages modes.
-  // When AMUSERS is loaded, the Users tile will use AMUSERS.length instead of D.users.
-  renderDash();
-}
+function roleCounts(){
+  const src=AMUSERS?AMUSERS.map(u=>u.role):(DB?Object.values(DB.users).map(u=>u.utype||''):[]),m={};
+  src.forEach(r=>{const k=String(r||'').trim()||'(no role)';m[k]=(m[k]||0)+1});
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+function renderRoles(){
+  const rc=roleCounts(),tot=rc.reduce((n,x)=>n+x[1],0);
+  $('umRoles').innerHTML=rc.length?`<button class="btn" data-role="">All users <b>${tot.toLocaleString()}</b></button>`+rc.map(([r,n])=>`<button class="btn" data-role="${esc(r)}">${esc(r)} <b>${n.toLocaleString()}</b></button>`).join(''):''}
+$('umRoles').onclick=e=>{const b=e.target.closest('[data-role]');if(!b)return;$('gq').value=b.dataset.role==='(no role)'?'':b.dataset.role;TAB.um.page=0;drawTab('um')};
+function afterAmu(){if(AMUSERS&&HIER){const hm={};HIER.forEach(r=>hm[low(r['User ID'])]=r['User Role']);AMUSERS.forEach(u=>{if(!u.role)u.role=hm[low(u.id)]||''});AMIDX={};AMUSERS.forEach(u=>AMIDX[low(u.id)]=u)}
+  if(DB){buildViews();drawAll();renderDash()}else{buildUm();drawTab('um')}}
 function curlSpec(t){
   t=String(t).trim();if(!t)return null;
   const sp={url:'',method:'GET',headers:{'content-type':'application/json'},body:null};
@@ -765,7 +1136,7 @@ async function bk(action,payload={}){
   return j}
 function qlog(c,a,d){LQ.push({t:new Date().toISOString(),c,a,d:String(d||'').slice(0,400)});clearTimeout(lqT);lqT=setTimeout(flushLogs,2500);if(LQ.length>=25)flushLogs()}
 async function flushLogs(){if(!LQ.length||!TOKEN)return;const ev=LQ;LQ=[];try{await bk('log',{events:ev})}catch(e){LQ=ev.concat(LQ).slice(-500)}}
-window.addEventListener('pagehide',()=>{if(BK&&LQ.length&&TOKEN&&navigator.sendBeacon)try{navigator.sendBeacon(BK,new Blob([JSON.stringify({action:'log',token:TOKEN,events:LQ})],{type:'text/plain'}))}catch(e){}});
+window.addEventListener('pagehide',()=>{if(BK&&ME&&TOKEN)LQ.push({t:new Date().toISOString(),c:'Auth',a:'Left the portal',d:''});if(BK&&LQ.length&&TOKEN&&navigator.sendBeacon)try{navigator.sendBeacon(BK,new Blob([JSON.stringify({action:'log',token:TOKEN,events:LQ})],{type:'text/plain'}))}catch(e){}});
 async function bkInit(){
   try{
     const st=await bk('status');
@@ -798,7 +1169,10 @@ function renderAdmin(force){
   if(BK&&(force||!USERS_LOADED)){drawAdmin();refreshUsers().then(drawAdmin).catch(e=>{$('utb').innerHTML=`<tr><td colspan="8" class="empty">${esc(e.message)}</td></tr>`});return}
   drawAdmin()}
 async function pushSnapshots(){
-  const sets=[['campaigns',TAB.camps.rows,null],['processes',TAB.procs.rows,null],['userlist',TAB.sum.all,SUMCOLS],['fullreport',TAB.report.all,REPCOLS],['datacheck',TAB.check.all,null]];
+  const sets=[['campaigns',TAB.camps.rows,null],['processes',TAB.procs.rows,null],['userlist',TAB.sum.all,SUMCOLS],['fullreport',TAB.report.all,REPCOLS],['datacheck',TAB.check.all,null],['liststatus',TAB.ls.all,LSF],['ownlist',TAB.own.all,OWNCOLS]];
+  if(HIER)sets.push(['hierarchy',TAB.hier.all,null]);
+  if(ALLU_SRC)sets.push(['allusers',TAB.allusers.all,null]);
+  if(GMSUM.length)sets.push(['groupmgr',GMSUM,null]);
   try{
     for(let i=0;i<sets.length;i++){const[d,rows,c0]=sets[i];$('prog').textContent=`Saving to database ${i+1}/${sets.length}…`;
       const cols=c0||colsOf(rows);await bk('snapshot.save',{dataset:d,cols,rows:rows.map(r=>cols.map(c=>r[c]??''))})}
@@ -842,16 +1216,19 @@ function drawLogs(){
   const n=logFiltered().length,tot=TAB.logs.all.length;
   $('lsum').textContent=`${tot.toLocaleString()} event${tot!==1?'s':''}${n!==tot?` · ${n.toLocaleString()} match`:''}`;
   drawTab('logs');syncExport()}
-async function renderLogs(){
+async function renderLogs(keep){
   let L;
-  if(BK){$('logNote').innerHTML='Logs come from your central database (Google Sheet) and include <b>every user</b>. Passwords and Session IDs are never logged.';
-    $('lsum').textContent='Loading…';try{L=(await bk('logs.query',{limit:10000})).rows}catch(e){$('lsum').textContent=e.message;return}}
-  else L=getLogs().slice().reverse();
+  if(BK){$('logNote').className='box info';$('logNote').innerHTML='✅ Connected to the central database'+(BK_CFG?'':' (set for this browser only: put the address in <code>config.js</code> so every computer uses it)')+'. Logs come from your Google Sheet and include <b>every user</b>. Passwords, Session IDs and typed text in password / cURL boxes are never logged.';
+    if(!keep)$('lsum').textContent='Loading…';try{L=(await bk('logs.query',{limit:10000})).rows}catch(e){$('lsum').textContent=e.message;return}}
+  else{L=getLogs().slice().reverse();$('logNote').className='box errb';
+    const why=!CONFIG_LOADED?'the file <code>config.js</code> was not found next to <code>index.html</code>. Upload it to the same folder as <code>index.html</code> and refresh with Ctrl+F5.':'<code>config.js</code> is loaded, but the database address inside it is empty.';
+    $('logNote').innerHTML=`⚠ <b>Central logging is OFF.</b> Only activity from <b>this browser</b> is recorded, so other people's activity will NOT appear here.<br><b>Why:</b> ${why}<br><b>Fix:</b> create the Google Sheet database (<code>backend/SETUP.md</code>, about 10 minutes), then paste its Web app address into <code>config.js</code> as <code>window.AMEYO_BACKEND = 'https://script.google.com/macros/s/…/exec';</code> and upload it. To try it on this computer right now, paste the address here:
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="bkUrl" style="flex:1;min-width:280px" placeholder="https://script.google.com/macros/s/…/exec"><button class="btn p" id="bkSave">Test &amp; connect</button></div><div id="bkMsg" style="margin-top:6px"></div>`}
   TAB.logs.all=L.map(e=>{const r={'Time':fd(e.t),'User':e.u,'Name':e.n,'Role':e.r,'Category':e.c,'Action':e.a,'Details':e.d};Object.defineProperty(r,'_ts',{value:new Date(e.t).getTime()});return r});
   TAB.logs.rows=TAB.logs.all;
   const sel=$('lgu'),cur=sel.value,us=[...new Set(TAB.logs.all.map(r=>r.User).filter(Boolean))].sort();
   sel.innerHTML='<option value="">All users</option>'+us.map(x=>`<option>${esc(x)}</option>`).join('');sel.value=us.includes(cur)?cur:'';
-  TAB.logs.page=0;drawLogs()}
+  if(!keep)TAB.logs.page=0;drawLogs();renderLogUsers()}
 let lgT=null;$('lgq').oninput=()=>{clearTimeout(lgT);lgT=setTimeout(()=>{TAB.logs.page=0;drawLogs()},150)};
 ['lgc','lgu','lgf','lgt'].forEach(id=>$(id).onchange=()=>{TAB.logs.page=0;drawLogs()});
 $('lgx').onclick=()=>{['lgq','lgc','lgu','lgf','lgt'].forEach(id=>$(id).value='');TAB.logs.page=0;drawLogs()};
@@ -864,10 +1241,10 @@ window.addEventListener('storage',e=>{if(e.key===LKEY&&active==='logs')renderLog
 
 /* ---------- portal accounts, login & access ---------- */
 const UKEY='ameyo_portal_users_v1',SKEY='ameyo_portal_me';
-const TABN={dash:'Dashboard',lookup:'Search',sum:'User List Count',um:'User Management',report:'Full Report',camps:'Campaigns',procs:'Processes',check:'Data Check',explorer:'API Explorer'};
+const TABN={dash:'Dashboard',lookup:'Search',sum:'User List Count',ls:'User List Status',own:'User Own List',um:'User Management',allusers:'All User List',gmgr:'Group Manager & Users',hier:'User Hierarchy',report:'Full Report',camps:'Campaign Details',procs:'Process Details',check:'Data Check',explorer:'API Explorer'};
 const PERMN={gm:'Group Manager',login:'User login / email',lists:'List details (IDs, names, Campaign Lead ID)',export:'Download Excel / CSV'};
-const HID={gm:['Group Manager'],login:['User ID','Campaign User ID'],lists:['List ID','List Name','Campaign Lead ID','List IDs','List Names']};
-const defPerms=()=>({tabs:{dash:true,lookup:true,sum:true,um:false,report:false,camps:true,procs:true,check:false,explorer:false},gm:true,login:true,lists:true,export:true,campaigns:[],processes:[]});
+const HID={gm:['Group Manager'],login:['User ID','Campaign User ID','Email','Group Manager ID','User Mapping'],lists:['List ID','List Name','Campaign Lead ID','List IDs','List Names','Lead Name','Lead ID','Own List Name','Own List ID','ID','List Status']};
+const defPerms=()=>({tabs:{dash:true,lookup:true,sum:true,ls:false,own:false,um:false,hier:false,allusers:false,gmgr:false,report:false,camps:true,procs:true,check:false,explorer:false},gm:true,login:true,lists:true,export:true,campaigns:[],processes:[]});
 const fullPerms=()=>({tabs:Object.fromEntries(Object.keys(TABN).map(k=>[k,true])),gm:true,login:true,lists:true,export:true,campaigns:[],processes:[]});
 const eff=u=>{if(u.role==='admin')return fullPerms();const d=defPerms(),p=u.perms||{};return{...d,...p,tabs:{...d.tabs,...(p.tabs||{})},campaigns:p.campaigns||[],processes:p.processes||[]}};
 let ME=null;
@@ -884,7 +1261,7 @@ const fd=s=>s?new Date(s).toLocaleString():'—';
 const isAdmin=()=>!!ME&&ME.role==='admin';
 const scoped=()=>!!ME&&(ME.p.campaigns.length>0||ME.p.processes.length>0);
 function can(x){return ME?!!ME.p[x]:true}
-function canTab(k){if(!ME)return true;if(k==='admin'||k==='logs')return isAdmin();if(k==='db')return isAdmin()&&!!BK;if(!ME.p.tabs[k])return false;if(k==='explorer'&&scoped())return false;return true}
+function canTab(k){if(HIDDEN.has(k))return false;if(!ME)return true;if(k==='admin'||k==='logs')return isAdmin();if(k==='db')return isAdmin()&&!!BK;if(!ME.p.tabs[k])return false;if((k==='ls'||k==='own')&&!ME.p.lists)return false;if(k==='gmgr'&&!ME.p.gm)return false;if(k==='explorer'&&scoped())return false;return true}
 function hid(h){return Object.keys(HID).some(k=>!can(k)&&HID[k].includes(h))}
 function inScope(c){if(!ME)return true;const sc=ME.p.campaigns,sp=ME.p.processes;return(!sc.length||sc.includes(String(c.id)))&&(!sp.length||sp.includes(String(c.pid)))}
 async function hashPw(pw,salt,simple){
@@ -945,13 +1322,13 @@ function applyAccess(){
   document.querySelectorAll('[data-tab]').forEach(a=>a.style.display=canTab(a.dataset.tab)?'':'none');
   $('gmCfg').style.display=can('gm')?'':'none';
   if(BK){$('ubak').style.display='none';$('ures').parentElement.style.display='none'}
-  const first=['dash','lookup','sum','report','camps','procs','um','check','explorer','admin','logs','db'].find(canTab)||'dash';
+  const first=['dash','lookup','sum','ls','own','report','camps','procs','um','allusers','gmgr','hier','check','explorer','admin','logs','db'].find(canTab)||'dash';
   if(DB){buildViews()}
   showTab(first);renderDash();
   if(BK&&!AMUSERS)loadAmuFromDb()}
 
 /* ---------- admin panel ---------- */
-const summary=u=>{if(u.role==='admin')return'Full access';const p=eff(u),t=Object.keys(TABN).filter(k=>p.tabs[k]).length;
+const summary=u=>{if(u.role==='admin')return'Full access';const p=eff(u),t=Object.keys(TABN).filter(k=>p.tabs[k]&&!HIDDEN.has(k)).length;
   return`${t} tab${t!==1?'s':''} · ${p.campaigns.length?p.campaigns.length+' campaigns':'all campaigns'}${p.processes.length?' · '+p.processes.length+' processes':''}`};
 function drawAdmin(){
   const ls=loginStats(),dirty=HOSTED&&JSON.stringify(getUsers())!==JSON.stringify(PUBLISHED),q=($('uq').value||'').toLowerCase(),all=getUsers(),us=all.filter(u=>!q||[u.name,u.login,u.email].some(x=>String(x||'').toLowerCase().includes(q)));
@@ -980,8 +1357,8 @@ $('utb').onclick=async e=>{
 let editId=null;
 const PRESETS={
   full:()=>({...fullPerms(),tabs:{...fullPerms().tabs}}),
-  analyst:()=>({...defPerms(),tabs:{dash:true,lookup:true,sum:true,um:true,report:true,camps:true,procs:true,check:true,explorer:false}}),
-  basic:()=>({tabs:{dash:true,lookup:true,sum:false,um:false,report:false,camps:false,procs:false,check:false,explorer:false},gm:false,login:false,lists:false,export:false,campaigns:[],processes:[]})};
+  analyst:()=>({...defPerms(),tabs:{dash:true,lookup:true,sum:true,ls:true,own:true,um:true,hier:true,allusers:true,gmgr:true,report:true,camps:true,procs:true,check:true,explorer:false}}),
+  basic:()=>({tabs:{dash:true,lookup:true,sum:false,ls:false,own:false,um:false,hier:false,allusers:false,gmgr:false,report:false,camps:false,procs:false,check:false,explorer:false},gm:false,login:false,lists:false,export:false,campaigns:[],processes:[]})};
 function fillPerms(p){
   document.querySelectorAll('#f-tabs input').forEach(i=>i.checked=!!p.tabs[i.dataset.k]);
   document.querySelectorAll('#f-perm input').forEach(i=>i.checked=!!p[i.dataset.k]);
@@ -994,7 +1371,7 @@ function buildPickers(){
   mk('pk-camps',DB?DB.camps:[],'f-camps');mk('pk-procs',DB?DB.procs:[],'f-procs')}
 function pickSync(){[['pk-camps','f-camps'],['pk-procs','f-procs']].forEach(([b,t])=>{const cur=new Set(ids($(t).value));$(b).querySelectorAll('input').forEach(c=>c.checked=cur.has(c.dataset.id))})}
 $('f-camps').oninput=$('f-procs').oninput=pickSync;
-$('f-tabs').innerHTML=Object.keys(TABN).map(k=>`<label class="pk"><input type="checkbox" data-k="${k}"> ${TABN[k]}</label>`).join('');
+$('f-tabs').innerHTML=Object.keys(TABN).filter(k=>!HIDDEN.has(k)).map(k=>`<label class="pk"><input type="checkbox" data-k="${k}"> ${TABN[k]}</label>`).join('');
 $('f-perm').innerHTML=Object.keys(PERMN).map(k=>`<label class="pk"><input type="checkbox" data-k="${k}"> ${PERMN[k]}</label>`).join('');
 function roleUI(){const a=$('f-role').value==='admin';$('f-access').style.display=a?'none':'';$('f-adminnote').style.display=a?'':'none'}
 $('f-role').onchange=roleUI;
@@ -1051,13 +1428,13 @@ function usersReport(kind){
   const LS=loginStats();
   const cols=['Name','Login ID','Email','Role','Status','Tabs allowed','Group Manager','User login / email','List details','Download Excel/CSV','Allowed campaign IDs','Allowed process IDs','Created','Last updated','Last login','Login count'];
   const rows=getUsers().map(u=>{const p=eff(u);return{'Name':u.name,'Login ID':u.login,'Email':u.email||'','Role':u.role==='admin'?'Admin':'Standard','Status':u.status==='active'?'Active':'Disabled',
-    'Tabs allowed':Object.keys(TABN).filter(k=>p.tabs[k]).map(k=>TABN[k]).join(', ')+(u.role==='admin'?', Users & Access':''),'Group Manager':yn(p.gm),'User login / email':yn(p.login),'List details':yn(p.lists),'Download Excel/CSV':yn(p.export),
+    'Tabs allowed':Object.keys(TABN).filter(k=>p.tabs[k]&&!HIDDEN.has(k)).map(k=>TABN[k]).join(', ')+(u.role==='admin'?', Users & Access':''),'Group Manager':yn(p.gm),'User login / email':yn(p.login),'List details':yn(p.lists),'Download Excel/CSV':yn(p.export),
     'Allowed campaign IDs':p.campaigns.length?p.campaigns.join(', '):'All','Allowed process IDs':p.processes.length?p.processes.join(', '):'All','Created':fd(u.created),'Last updated':fd(u.updated),'Last login':fd((LS[u.login]||{}).last||u.lastLogin),'Login count':(LS[u.login]||{}).n||u.logins||0}});
   saveRows(rows,cols,'portal_users_report_'+stamp(),kind)}
 function userAccessReport(u){
   logEvt('Export','Access report downloaded',u.login);
   const p=eff(u),rows=[{Section:'User',Item:'Name',Value:u.name},{Section:'User',Item:'Login ID',Value:u.login},{Section:'User',Item:'Role',Value:u.role==='admin'?'Admin':'Standard'},{Section:'User',Item:'Status',Value:u.status},{Section:'User',Item:'Last login',Value:fd((loginStats()[u.login]||{}).last||u.lastLogin)}];
-  Object.keys(TABN).forEach(k=>rows.push({Section:'Tabs',Item:TABN[k],Value:yn(p.tabs[k])}));
+  Object.keys(TABN).filter(k=>!HIDDEN.has(k)).forEach(k=>rows.push({Section:'Tabs',Item:TABN[k],Value:yn(p.tabs[k])}));
   if(u.role==='admin')rows.push({Section:'Tabs',Item:'Users & Access',Value:'Yes'});
   Object.keys(PERMN).forEach(k=>rows.push({Section:'Data & actions',Item:PERMN[k],Value:yn(p[k])}));
   const nm=(list,src)=>list.map(i=>{const f=(src||[]).find(x=>String(x.id)===String(i));return f?`${f.name} (#${i})`:'#'+i}).join(', ');
