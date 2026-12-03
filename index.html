@@ -99,6 +99,7 @@ input[type=checkbox]{padding:0;width:auto}
 .chip.cl-Auth{background:#e0e7ff;color:#3730a3}.chip.cl-Navigation{background:#e0f2fe;color:#075985}.chip.cl-Data{background:#dcfce7;color:#15803d}
 .chip.cl-Search{background:#fef3c7;color:#b45309}.chip.cl-Export{background:#fae8ff;color:#a21caf}.chip.cl-Admin{background:#fee2e2;color:#b91c1c}.chip.cl-UI{background:#f1f5f9;color:#475569}.chip.cl-Other{background:#f1f5f9;color:#475569}
 .lgbad td{background:#fff5f5}
+tr.sel td{background:#eef2ff}
 .card,.lcard,.g2>div{min-width:0}.lcard table{white-space:normal}.lcard td,.lcard th{word-break:break-word}
 details summary{cursor:pointer;font-weight:600;margin-bottom:8px}
 pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px;border-radius:10px;font-size:12px}
@@ -312,10 +313,15 @@ pre{max-height:420px;overflow:auto;background:#0f172a;color:#d1e7ff;padding:12px
     <div class="card">
       <h3>Users &amp; Access</h3><div class="sub">Add, edit, disable or delete portal users, choose exactly what each can see, and download reports. <span id="ucount"></span></div>
       <div class="box warn" id="hostNote"></div>
+      <div id="uDup" class="box warn" style="display:none"></div>
       <div class="toolbar"><input id="uq" class="search" placeholder="🔍 Search users…"><button class="btn p" id="uadd">+ Add user</button><span style="flex:1"></span>
         <button class="btn" id="uxls">⬇ Users report (Excel)</button><button class="btn" id="ucsv">⬇ CSV</button><button class="btn" id="ubak">⬇ users.json</button>
         <label class="btn" style="margin:0;cursor:pointer;color:var(--tx);font-size:14px">Restore<input id="ures" type="file" accept=".json" style="display:none"></label></div>
-      <div class="tw"><table><thead><tr><th>Name</th><th>Login ID</th><th>Role</th><th>Status</th><th>Access</th><th>Last login</th><th>Created</th><th>Actions</th></tr></thead><tbody id="utb"></tbody></table></div>
+      <div id="uBulk" class="toolbar" style="display:none;background:#eef2ff;border-radius:12px;padding:10px 12px"><b><span id="uSelN">0</span> selected</b>
+        <button class="btn" id="uDel">Delete selected</button><button class="btn" id="uDis">Disable selected</button><button class="btn" id="uEn">Enable selected</button>
+        <select id="uPreset"><option value="analyst">Analyst access</option><option value="basic">Basic access</option><option value="full">Full access (pages)</option></select><button class="btn" id="uApply">Apply access</button>
+        <span style="flex:1"></span><button class="btn" id="uClear">Clear selection</button></div>
+      <div class="tw"><table><thead><tr><th style="width:34px"><input type="checkbox" id="uSelAll" title="Select all shown"></th><th>Name</th><th>Login ID</th><th>Role</th><th>Status</th><th>Access</th><th>Last login</th><th>Created</th><th>Actions</th></tr></thead><tbody id="utb"></tbody></table></div>
     </div>
   </section>
 
@@ -996,7 +1002,7 @@ document.addEventListener('click',e=>{
   if(el.matches('tr[data-u]')){logUI('Opened user row',el.dataset.u);return}
   logUI(el.tagName==='SUMMARY'?'Toggled section':'Clicked',uiText(el))},true);
 document.addEventListener('change',e=>{
-  if(!ME)return;const t=e.target;if(t.closest('#auth')||t.closest('#um')||t.type==='password'||t.type==='file'||t.tagName==='TEXTAREA')return;
+  if(!ME)return;const t=e.target;if(t.closest('#auth')||t.closest('#um')||t.closest('#utb')||t.id==='uSelAll'||t.type==='password'||t.type==='file'||t.tagName==='TEXTAREA')return;
   if(t.tagName==='SELECT'){logUI('Changed filter',`${SEL_NAMES[t.id]||t.getAttribute('title')||t.id}: ${t.options[t.selectedIndex].text}`)}
   else if(t.type==='checkbox'){const l=t.closest('label');logUI('Toggled option',`${l?l.textContent.replace(/\s+/g,' ').trim():t.id}: ${t.checked?'on':'off'}`)}
   else if(t.type==='date'){logUI('Changed date filter',`${t.id==='lgf'?'From':'To'}: ${t.value||'(cleared)'}`)}},true);
@@ -1007,7 +1013,7 @@ async function renderLogUsers(){
   const el=$('lgUsers');let us=getUsers();
   if(BK&&!USERS_LOADED){try{await refreshUsers();us=USERS}catch(e){}}
   const st={};
-  TAB.logs.all.forEach(r=>{const k=low(r.User);if(!k)return;const o=st[k]=st[k]||{n:0,last:0,what:'',logins:0,fails:0};
+  TAB.logs.all.forEach(r=>{const k=low(r.User);if(!k||k==='(not recorded)')return;const o=st[k]=st[k]||{n:0,last:0,what:'',logins:0,fails:0};
     o.n++;if(r._ts>=o.last){o.last=r._ts;o.what=r.Action+(r.Details?' — '+r.Details:'')}if(r.Action==='Login')o.logins++;if(/failed|blocked/i.test(r.Action))o.fails++});
   const known=new Set(us.map(u=>low(u.login))),now=Date.now();
   const rows=us.map(u=>{const o=st[low(u.login)]||{n:0,last:0,what:'',logins:0,fails:0};return{u,o}}).sort((a,b)=>b.o.last-a.o.last||a.u.name.localeCompare(b.u.name));
@@ -1149,7 +1155,7 @@ async function bkAuth(mode){
   if(mode==='error')return bkInit();
   const login=$('aUser').value.trim(),pw=$('aPass').value;
   if(!login||!pw)return auErr('Enter your login ID and password.');
-  const b=$('auBtn');b.disabled=true;
+  const b=$('auBtn'),_t=b.textContent;b.disabled=true;b.textContent=mode==='setup'?'Creating…':'Signing in…';
   try{
     let r;
     if(mode==='setup'){
@@ -1159,7 +1165,7 @@ async function bkAuth(mode){
     TOKEN=r.token;try{sessionStorage.setItem(TKEY,TOKEN)}catch(e){}
     enterBk(r.user,false)}
   catch(e){auErr(e.message)}
-  b.disabled=false}
+  b.disabled=false;b.textContent=_t}
 function enterBk(u,resume){
   ME=u;ME.p=eff(u);$('auth').style.display='none';$('aPass').value='';$('aKey').value='';
   if(resume)qlog('Auth','Session resumed',browserName());
@@ -1219,12 +1225,12 @@ function drawLogs(){
 async function renderLogs(keep){
   let L;
   if(BK){$('logNote').className='box info';$('logNote').innerHTML='✅ Connected to the central database'+(BK_CFG?'':' (set for this browser only: put the address in <code>config.js</code> so every computer uses it)')+'. Logs come from your Google Sheet and include <b>every user</b>. Passwords, Session IDs and typed text in password / cURL boxes are never logged.';
-    if(!keep)$('lsum').textContent='Loading…';try{L=(await bk('logs.query',{limit:10000})).rows}catch(e){$('lsum').textContent=e.message;return}}
+    if(!keep)$('lsum').textContent='Loading…';try{L=(await bk('logs.query',{limit:10000})).rows;if(!USERS_LOADED)try{await refreshUsers()}catch(e){}}catch(e){$('lsum').textContent=e.message;return}}
   else{L=getLogs().slice().reverse();$('logNote').className='box errb';
     const why=!CONFIG_LOADED?'the file <code>config.js</code> was not found next to <code>index.html</code>. Upload it to the same folder as <code>index.html</code> and refresh with Ctrl+F5.':'<code>config.js</code> is loaded, but the database address inside it is empty.';
     $('logNote').innerHTML=`⚠ <b>Central logging is OFF.</b> Only activity from <b>this browser</b> is recorded, so other people's activity will NOT appear here.<br><b>Why:</b> ${why}<br><b>Fix:</b> create the Google Sheet database (<code>backend/SETUP.md</code>, about 10 minutes), then paste its Web app address into <code>config.js</code> as <code>window.AMEYO_BACKEND = 'https://script.google.com/macros/s/…/exec';</code> and upload it. To try it on this computer right now, paste the address here:
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="bkUrl" style="flex:1;min-width:280px" placeholder="https://script.google.com/macros/s/…/exec"><button class="btn p" id="bkSave">Test &amp; connect</button></div><div id="bkMsg" style="margin-top:6px"></div>`}
-  TAB.logs.all=L.map(e=>{const r={'Time':fd(e.t),'User':e.u,'Name':e.n,'Role':e.r,'Category':e.c,'Action':e.a,'Details':e.d};Object.defineProperty(r,'_ts',{value:new Date(e.t).getTime()});return r});
+  TAB.logs.all=L.map(e=>{const x0=(!e.u&&e.i)?USERS.find(z=>z.id===e.i):null,r={'Time':fd(e.t),'User':e.u||(x0&&x0.login)||'(not recorded)','Name':e.n||(x0&&x0.name)||'','Role':e.r||(x0?(x0.role==='admin'?'Admin':'Standard'):''),'Category':e.c,'Action':e.a,'Details':e.d};Object.defineProperty(r,'_ts',{value:new Date(e.t).getTime()});return r});
   TAB.logs.rows=TAB.logs.all;
   const sel=$('lgu'),cur=sel.value,us=[...new Set(TAB.logs.all.map(r=>r.User).filter(Boolean))].sort();
   sel.innerHTML='<option value="">All users</option>'+us.map(x=>`<option>${esc(x)}</option>`).join('');sel.value=us.includes(cur)?cur:'';
@@ -1330,14 +1336,46 @@ function applyAccess(){
 /* ---------- admin panel ---------- */
 const summary=u=>{if(u.role==='admin')return'Full access';const p=eff(u),t=Object.keys(TABN).filter(k=>p.tabs[k]&&!HIDDEN.has(k)).length;
   return`${t} tab${t!==1?'s':''} · ${p.campaigns.length?p.campaigns.length+' campaigns':'all campaigns'}${p.processes.length?' · '+p.processes.length+' processes':''}`};
+let USEL=new Set(),adminBusy=false;
 function drawAdmin(){
   const ls=loginStats(),dirty=HOSTED&&JSON.stringify(getUsers())!==JSON.stringify(PUBLISHED),q=($('uq').value||'').toLowerCase(),all=getUsers(),us=all.filter(u=>!q||[u.name,u.login,u.email].some(x=>String(x||'').toLowerCase().includes(q)));
   $('hostNote').innerHTML=BK?'<b>Central database.</b> Users, activity logs and saved data live in your Google Sheet. Changes made here apply immediately for everyone, with no files to upload.':HOSTED?`<b>Hosted site.</b> People sign in using the published <code>users.json</code> in your GitHub repository. Changes made here are saved in this browser only${dirty?' — <b>you have unpublished changes</b>':''}. Click <b>⬇ users.json</b>, replace the file in the repository and commit to publish them for everyone. <a id="discardLocal" style="cursor:pointer;color:var(--pr)">Discard local changes</a>`:`<b>Local copy.</b> Users are stored in this browser. When you are ready to go live, click <b>⬇ users.json</b> and put that file in your GitHub repository next to index.html. This is a convenience control, not a security boundary: anyone with the file and a valid Ameyo session could bypass it.`;
   $('ucount').textContent=`${all.length} user${all.length!==1?'s':''}`;
-  $('utb').innerHTML=us.length?us.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.login)}</td><td><span class="chip ${u.role==='admin'?'wa':''}">${u.role==='admin'?'Admin':'Standard'}</span></td><td><span class="chip ${u.status==='active'?'ok':'bad'}">${u.status==='active'?'Active':'Disabled'}</span></td><td>${esc(summary(u))}</td><td>${fd((ls[u.login]||{}).last||u.lastLogin)}</td><td>${fd(u.created)}</td>
-   <td style="white-space:nowrap"><button class="btn" data-a="edit" data-id="${u.id}">Edit</button> <button class="btn" data-a="toggle" data-id="${u.id}">${u.status==='active'?'Disable':'Enable'}</button> <button class="btn" data-a="report" data-id="${u.id}">⬇ Report</button> <button class="btn" data-a="del" data-id="${u.id}">Delete</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">No users found</td></tr>'}
+  $('utb').innerHTML=us.length?us.map(u=>`<tr${USEL.has(u.id)?' class="sel"':''}><td><input type="checkbox" class="usel" data-id="${u.id}" ${USEL.has(u.id)?'checked':''}></td><td>${esc(u.name)}</td><td>${esc(u.login)}</td><td><span class="chip ${u.role==='admin'?'wa':''}">${u.role==='admin'?'Admin':'Standard'}</span></td><td><span class="chip ${u.status==='active'?'ok':'bad'}">${u.status==='active'?'Active':'Disabled'}</span></td><td>${esc(summary(u))}</td><td>${fd((ls[u.login]||{}).last||u.lastLogin)}</td><td>${fd(u.created)}</td>
+   <td style="white-space:nowrap"><button class="btn" data-a="edit" data-id="${u.id}">Edit</button> <button class="btn" data-a="toggle" data-id="${u.id}">${u.status==='active'?'Disable':'Enable'}</button> <button class="btn" data-a="report" data-id="${u.id}">⬇ Report</button> <button class="btn" data-a="del" data-id="${u.id}">Delete</button></td></tr>`).join(''):'<tr><td colspan="9" class="empty">No users found</td></tr>';updateBulk()}
+function dupIds(){const g={};getUsers().forEach(u=>{(g[low(u.login)]=g[low(u.login)]||[]).push(u)});const ids=[];
+  Object.values(g).forEach(a=>{if(a.length<2)return;a.slice().sort((x,y)=>String(x.created).localeCompare(String(y.created))).slice(1).forEach(u=>ids.push(u.id))});return ids}
+function updateBulk(){
+  const all=new Set(getUsers().map(u=>u.id));USEL.forEach(id=>{if(!all.has(id))USEL.delete(id)});
+  $('uSelN').textContent=USEL.size;$('uBulk').style.display=USEL.size?'flex':'none';
+  const shown=[...document.querySelectorAll('#utb .usel')];$('uSelAll').checked=shown.length>0&&shown.every(c=>c.checked);
+  const d=dupIds(),bx=$('uDup');bx.style.display=d.length?'block':'none';
+  if(d.length)bx.innerHTML=`⚠ <b>${d.length} duplicate account${d.length!==1?'s':''}</b> found (same login ID as another user). <button class="btn" id="uSelDup">Select duplicates</button> It keeps the oldest account of each login and selects the rest, so you can review them and click <b>Delete selected</b>.`}
+$('uDup').onclick=e=>{if(e.target.id!=='uSelDup')return;USEL=new Set(dupIds());drawAdmin()};
+$('uSelAll').onchange=()=>{const on=$('uSelAll').checked;document.querySelectorAll('#utb .usel').forEach(c=>{c.checked=on;on?USEL.add(c.dataset.id):USEL.delete(c.dataset.id);c.closest('tr').classList.toggle('sel',on)});updateBulk()};
+$('utb').addEventListener('change',e=>{const c=e.target.closest('.usel');if(!c)return;c.checked?USEL.add(c.dataset.id):USEL.delete(c.dataset.id);c.closest('tr').classList.toggle('sel',c.checked);updateBulk()});
+$('uClear').onclick=()=>{USEL.clear();drawAdmin()};
+async function bulkRun(op){
+  if(adminBusy||!USEL.size)return;
+  const us=getUsers(),sel=us.filter(u=>USEL.has(u.id)),verb={delete:'Delete',disable:'Disable',enable:'Enable',perms:'Change access for'}[op];
+  if((op==='delete'||op==='disable')&&sel.some(u=>u.id===ME.id))return alert('Your own account is selected. Untick it first: you cannot '+op+' yourself.');
+  if((op==='delete'||op==='disable')&&!us.some(u=>!USEL.has(u.id)&&u.role==='admin'&&u.status==='active'))return alert('At least one active admin must remain.');
+  let perms=null;if(op==='perms'){perms=PRESETS[$('uPreset').value]();const na=sel.filter(u=>u.role==='admin').length;if(na&&na===sel.length)return alert('Admins always have full access, so there is nothing to change for the selected users.')}
+  if(!confirm(`${verb} ${sel.length} user${sel.length!==1?'s':''}?\n\n${sel.slice(0,8).map(u=>u.name+' ('+u.login+')').join('\n')}${sel.length>8?'\n…and '+(sel.length-8)+' more':''}${op==='delete'?'\n\nThis cannot be undone.':''}`))return;
+  adminBusy=true;document.body.style.cursor='progress';
+  try{
+    if(BK){await bk('users.bulk',{ids:[...USEL],op,perms});await refreshUsers()}
+    else{const now=new Date().toISOString();let list=getUsers();
+      if(op==='delete')list=list.filter(u=>!USEL.has(u.id));
+      else list.forEach(u=>{if(!USEL.has(u.id))return;if(op==='disable')u.status='disabled';else if(op==='enable')u.status='active';else if(op==='perms'&&u.role!=='admin')u.perms=perms;u.updated=now});
+      putUsers(list);logEvt('Admin','Bulk '+op,`${sel.length} users: ${sel.slice(0,10).map(u=>u.login).join(', ')}`)}
+    USEL.clear()}
+  catch(err){alert(err.message)}
+  finally{adminBusy=false;document.body.style.cursor=''}
+  drawAdmin()}
+$('uDel').onclick=()=>bulkRun('delete');$('uDis').onclick=()=>bulkRun('disable');$('uEn').onclick=()=>bulkRun('enable');$('uApply').onclick=()=>bulkRun('perms');
 const activeAdmins=(us,skip)=>us.filter(u=>u.role==='admin'&&u.status==='active'&&u.id!==skip).length;
-$('uq').oninput=renderAdmin;
+$('uq').oninput=()=>renderAdmin();
 $('hostNote').onclick=e=>{if(e.target.id==='discardLocal'&&confirm('Discard the changes made in this browser and go back to the published users.json?')){try{localStorage.removeItem(UKEY)}catch(x){}renderAdmin()}};
 $('utb').onclick=async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const us=getUsers(),u=us.find(x=>x.id===b.dataset.id);if(!u)return;
@@ -1353,6 +1391,7 @@ $('utb').onclick=async e=>{
     if(u.role==='admin'&&u.status==='active'&&!activeAdmins(us,u.id))return alert('At least one active admin is required.');
     if(confirm(`Delete user "${u.name}" (${u.login})? This cannot be undone.`)){if(BK){try{await bk('users.delete',{id:u.id});await refreshUsers()}catch(err){return alert(err.message)}return drawAdmin()}putUsers(us.filter(x=>x.id!==u.id));logEvt('Admin','User deleted',`${u.login} (${u.name})`);renderAdmin()}}};
 
+{const _utb=$('utb').onclick;$('utb').onclick=async e=>{if(e.target.closest('.usel'))return;if(adminBusy)return;adminBusy=true;document.body.style.cursor='progress';try{await _utb.call($('utb'),e)}finally{adminBusy=false;document.body.style.cursor=''}}}
 /* add / edit form */
 let editId=null;
 const PRESETS={
@@ -1415,6 +1454,8 @@ $('umSave').onclick=async()=>{
     const pd=permDiff(JSON.parse(old.perms),eff(u));if(pd)ch.push('access: '+pd);logEvt('Admin','User updated',`${login}: ${ch.join('; ')||'no changes'}`)}
   if(ME&&u.id===ME.id){ME=u;ME.p=eff(u);applyAccess();showTab('admin')}};
 
+{const _save=$('umSave').onclick;let saving=false;
+$('umSave').onclick=async e=>{if(saving)return;saving=true;const b=$('umSave');b.disabled=true;b.textContent='Saving…';try{await _save.call(b,e)}finally{saving=false;b.disabled=false;b.textContent='Save user'}}}
 /* downloads */
 function saveRows(rows,cols,name,kind){
   if(kind==='csv'){const q=v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
